@@ -1711,16 +1711,29 @@ body {
       <p>登入後與「玄應八字」共用私人雲端帳戶，兩邊命盤各自獨立保存，可隨時自主選擇是否將任一命盤加入另一個系統。<br />未登入時，資料僅保存在本機。</p>
       <label for="authEmail">Email</label>
       <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" />
-      <label for="authPassword">Password</label>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <label for="authPassword">Password</label>
+        <button type="button" id="btnAuthForgotPwd" style="border:0;background:transparent;color:#536b59;font-size:12px;cursor:pointer;text-decoration:underline;padding:0;">忘記密碼？</button>
+      </div>
       <input id="authPassword" type="password" autocomplete="current-password" placeholder="至少 6 位字元" />
       <div class="auth-actions">
         <button class="primary" type="button" id="btnAuthSignIn">登入</button>
         <button type="button" id="btnAuthSignUp">註冊</button>
         <button type="button" id="btnAuthGoogle">Google 登入</button>
       </div>
+      <div id="resetPwdBox" style="display:none;margin-top:12px;padding:12px;background:#f5f8f5;border:1px solid #d4dfd6;border-radius:10px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:#344238;">🔐 設定新密碼</div>
+        <input id="authNewPassword" type="password" autocomplete="new-password" placeholder="輸入新密碼（至少 6 位）" style="margin-bottom:8px;" />
+        <input id="authConfirmPassword" type="password" autocomplete="new-password" placeholder="再次輸入新密碼" />
+        <div class="auth-actions" style="margin-top:10px;">
+          <button class="primary" type="button" id="btnAuthUpdatePwd">儲存新密碼</button>
+          <button type="button" id="btnAuthCancelReset">取消</button>
+        </div>
+      </div>
       <div class="auth-actions" id="signedInActions" style="display:none;">
         <button type="button" id="btnAuthImportLocal">將本機記錄匯入雲端</button>
         <button type="button" id="btnAuthRefreshCloud">立即重新同步</button>
+        <button type="button" id="btnAuthChangePwd">更改密碼</button>
         <button type="button" id="btnAuthSignOut">登出</button>
       </div>
       <div class="auth-status" id="authStatus" aria-live="polite"></div>
@@ -5415,11 +5428,17 @@ create policy "Users can delete their own chart links"
             refreshAccountUI();
             if (currentUser) loadCloudRecords();
           });
-          supabase.auth.onAuthStateChange((_event, session) => {
+          supabase.auth.onAuthStateChange((event, session) => {
             const nextUser = session?.user || null;
             const changed = currentUser?.id !== nextUser?.id;
             currentUser = nextUser;
             refreshAccountUI();
+            if (event === 'PASSWORD_RECOVERY') {
+              const modal = $('authModal');
+              if (modal) modal.classList.add('show');
+              toggleResetPwdBox(true);
+              setAuthMessage('已通過信箱驗證，請在下方輸入並儲存您的新密碼。');
+            }
             if (changed && currentUser) loadCloudRecords();
             if (!currentUser) {
               cloudRecordIds = new Set();
@@ -5802,6 +5821,64 @@ create policy "Users can delete their own chart links"
     }
   }
 
+  function toggleResetPwdBox(show) {
+    const box = $('resetPwdBox');
+    if (!box) return;
+    box.style.display = show ? 'block' : 'none';
+    if (show) {
+      const inp = $('authNewPassword');
+      if (inp) setTimeout(() => inp.focus(), 50);
+    } else {
+      const a = $('authNewPassword');
+      const b = $('authConfirmPassword');
+      if (a) a.value = '';
+      if (b) b.value = '';
+    }
+  }
+
+  async function sendPasswordResetEmail(email) {
+    if (authBusy) return;
+    const client = await ensureClient();
+    if (!client) return setAuthMessage('目前離線或無法連線至 Supabase 服務。');
+    if (!email) return setAuthMessage('請先在上方輸入要重設密碼的 Email。');
+    authBusy = true;
+    try {
+      setAuthMessage('正在寄送密碼重設信…');
+      const redirectTo = getRedirectUrl();
+      const { error } = await client.auth.resetPasswordForEmail(
+        email,
+        redirectTo ? { redirectTo } : undefined
+      );
+      setAuthMessage(error ? formatAuthError(error) : '已寄出密碼重設信，請至信箱點擊連結後回到此頁設定新密碼。');
+    } finally {
+      authBusy = false;
+    }
+  }
+
+  async function updatePassword(newPassword, confirmPassword) {
+    if (authBusy) return;
+    const client = await ensureClient();
+    if (!client) return setAuthMessage('目前離線或無法連線至 Supabase 服務。');
+    if (!newPassword || newPassword.length < 6) return setAuthMessage('新密碼至少需要 6 位字元。');
+    if (newPassword !== confirmPassword) return setAuthMessage('兩次輸入的新密碼不一致，請重新確認。');
+    authBusy = true;
+    try {
+      setAuthMessage('正在更新密碼…');
+      const { error } = await client.auth.updateUser({ password: newPassword });
+      if (error) {
+        setAuthMessage(formatAuthError(error));
+      } else {
+        toggleResetPwdBox(false);
+        if (typeof window !== 'undefined' && window.location.hash && window.location.hash.includes('access_token')) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        setAuthMessage('密碼已更新完成！之後請使用新密碼登入。');
+      }
+    } finally {
+      authBusy = false;
+    }
+  }
+
   async function signOut() {
     const client = await ensureClient();
     if (!client) return;
@@ -5884,6 +5961,9 @@ create policy "Users can delete their own chart links"
     signInWithEmail,
     signUpWithEmail,
     signInWithGoogle,
+    sendPasswordResetEmail,
+    updatePassword,
+    toggleResetPwdBox,
     signOut,
     importLocalRecordsToCloud,
     convertBaziRecordToZiweiInput,
@@ -8026,6 +8106,14 @@ create policy "Users can delete their own chart links"
       Cloud?.signUpWithEmail($('authEmail').value.trim(), $('authPassword').value);
     });
     $('btnAuthGoogle')?.addEventListener('click', () => Cloud?.signInWithGoogle());
+    $('btnAuthForgotPwd')?.addEventListener('click', () => {
+      Cloud?.sendPasswordResetEmail($('authEmail').value.trim());
+    });
+    $('btnAuthChangePwd')?.addEventListener('click', () => Cloud?.toggleResetPwdBox(true));
+    $('btnAuthCancelReset')?.addEventListener('click', () => Cloud?.toggleResetPwdBox(false));
+    $('btnAuthUpdatePwd')?.addEventListener('click', () => {
+      Cloud?.updatePassword($('authNewPassword').value, $('authConfirmPassword').value);
+    });
     $('btnAuthImportLocal')?.addEventListener('click', () => Cloud?.importLocalRecordsToCloud());
     $('btnAuthRefreshCloud')?.addEventListener('click', () => Cloud?.loadCloudRecords());
     $('btnAuthSignOut')?.addEventListener('click', () => Cloud?.signOut());
