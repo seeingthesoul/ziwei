@@ -9484,7 +9484,7 @@ create policy "Users can delete their own chart links"
       state.overlay.liunianYear = lu.year;
       state.overlay.liuyueMonth = lu.month;
       state.overlay.liuriDay = lu.day;
-      const age = Math.max(1, lu.year - ast.resolved.lunar.year + 1);
+      const age = Math.max(1, lu.year - ast.resolved.calcYear + 1);
       const dxIdx = ast.daxianList.findIndex(d => age >= d.startAge && age <= d.endAge);
       if (dxIdx >= 0) state.overlay.daxianIndex = dxIdx;
       state.transitAiText = '';
@@ -9494,7 +9494,7 @@ create policy "Users can delete their own chart links"
     });
     $('trYearSel')?.addEventListener('change', (e) => {
       state.overlay.liunianYear = parseInt(e.target.value, 10);
-      const age = Math.max(1, state.overlay.liunianYear - ast.resolved.lunar.year + 1);
+      const age = Math.max(1, state.overlay.liunianYear - ast.resolved.calcYear + 1);
       const dxIdx = ast.daxianList.findIndex(d => age >= d.startAge && age <= d.endAge);
       if (dxIdx >= 0) state.overlay.daxianIndex = dxIdx;
       state.transitAiText = '';
