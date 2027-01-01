@@ -3759,23 +3759,26 @@ input[type="date"].text-inp {
       overlayByBranch[xiaoxianBranch].xiaoxianAge = nominalAge;
     }
 
-    // 流月清單（依流年斗君順數十二月）
+    // 流月清單（流月命宮依流年斗君順數十二月；流月干支依月建正月建寅＋五虎遁，與六十甲子及八字月柱一致）
     const flowMonthsList = [];
     const gzYear = Lunar.getYearGanzhi(liunianYear);
     const doujunB = mod12(gzYear.branchIdx - (resolved.calcMonth - 1) + resolved.timeBranchIdx);
     for (let m = 1; m <= 12; m++) {
       const yueMingB = mod12(doujunB + (m - 1));
+      const monthBranchIdx = mod12(2 + (m - 1)); // 正月建寅(2)、…、十一月冬月建子(0)、十二月臘月建丑(1)
       const yueStemIdx = ((gzYear.stemIdx % 5) * 2 + 2 + (m - 1)) % 10;
       flowMonthsList.push({
         month: m,
         monthName: Lunar.LUNAR_MONTH_NAMES[m - 1],
         mingBranch: yueMingB,
-        branch: BRANCHES[yueMingB],
-        branchWx: BRANCH_WX[yueMingB],
+        mingBranchName: BRANCHES[yueMingB],
+        branchIdx: monthBranchIdx,
+        branch: BRANCHES[monthBranchIdx],
+        branchWx: BRANCH_WX[monthBranchIdx],
         stemIdx: yueStemIdx,
         stem: STEMS[yueStemIdx],
         stemWx: STEM_WX[yueStemIdx],
-        ganzhi: STEMS[yueStemIdx] + BRANCHES[yueMingB],
+        ganzhi: STEMS[yueStemIdx] + BRANCHES[monthBranchIdx],
         palaceName: astrolabe.palaces[yueMingB].name
       });
     }
@@ -3960,7 +3963,7 @@ input[type="date"].text-inp {
       }
       if (overlay.liuyueInfo) {
         const m = overlay.liuyueInfo, h = m.sihua;
-        lines.push(`流月：${m.monthName}（${m.ganzhi}，月命在${m.branch}）｜流月四化：祿[${h['祿']}] 權[${h['權']}] 科[${h['科']}] 忌[${h['忌']}]`);
+        lines.push(`流月：${m.monthName}（${m.ganzhi}，月命在${m.mingBranchName || m.branch}・本命${m.palaceName}）｜流月四化：祿[${h['祿']}] 權[${h['權']}] 科[${h['科']}] 忌[${h['忌']}]`);
       }
       if (overlay.liuriInfo) {
         const d = overlay.liuriInfo, h = d.sihua;
@@ -7189,7 +7192,7 @@ create policy "Users can delete their own chart links"
     synYear: initialNow.y,
     synReadings: {},
     fontSize: 'md',             // 'sm' | 'md' | 'lg'
-    chartClarityMode: 'clean',  // 'clean' (清晰大字盤) | 'full' (全星雜曜盤)
+    chartClarityMode: 'full',   // 'full' (預設全星雜曜盤) | 'clean' (清晰大字盤)
     ovBarExpanded: false,
     lastChartSubTab: 'chart',
     lastAnalysisSubTab: 'ai',
@@ -8146,7 +8149,7 @@ create policy "Users can delete their own chart links"
       parts.push(`
         <div class="fp-bar" style="border-radius:0;background:#5b5f6c;">
           <span>流月（${state.overlay.liunianYear}年斗君十二流月）</span>
-          <span>${ov.liuyueInfo ? `已選：${ov.liuyueInfo.monthName}（${ov.liuyueInfo.ganzhi}・月命${ov.liuyueInfo.branch}）` : Lunar.LUNAR_MONTH_NAMES[state.overlay.liuyueMonth - 1]}</span>
+          <span>${ov.liuyueInfo ? `已選：${ov.liuyueInfo.monthName}（${ov.liuyueInfo.ganzhi}・月命${ov.liuyueInfo.mingBranchName || ov.liuyueInfo.branch}）` : Lunar.LUNAR_MONTH_NAMES[state.overlay.liuyueMonth - 1]}</span>
         </div>
         <div class="strip-wrap">
           <div class="strip-row">
