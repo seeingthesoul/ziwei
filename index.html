@@ -1433,7 +1433,7 @@ body {
   box-shadow: 0 1px 4px rgba(0,0,0,0.08);
 }
 
-/* 底部 5 大主分頁導覽列 */
+/* 底部 5 大主分頁導覽列（淺藍色底色） */
 .bottom-nav {
   position: fixed;
   left: 0;
@@ -1442,11 +1442,11 @@ body {
   z-index: 50;
   display: flex;
   align-items: stretch;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(232, 242, 255, 0.97);
   backdrop-filter: blur(12px);
-  border-top: 1px solid #e3e6ed;
-  padding: 4px 4px calc(6px + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05);
+  border-top: 1px solid #c5dbfc;
+  padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -2px 12px rgba(26, 111, 212, 0.08);
 }
 .bnav-item {
   flex: 1;
@@ -1458,14 +1458,16 @@ body {
   justify-content: center;
   gap: 2px;
   padding: 5px 2px;
-  color: #6b7280;
+  color: #475a75;
   cursor: pointer;
   position: relative;
   min-height: 52px;
+  border-radius: 11px;
+  transition: background 0.14s, color 0.14s;
 }
 .bnav-ico { font-size: 20px; line-height: 1.1; }
 .bnav-lbl { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
-.bnav-item.active { color: var(--xy-accent); }
+.bnav-item.active { color: #1256b3; background: rgba(26, 111, 212, 0.13); }
 .bnav-item.active .bnav-lbl { font-weight: 800; }
 .bnav-badge {
   position: absolute;
@@ -1475,8 +1477,8 @@ body {
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: #e8ebf1;
-  color: #4b5563;
+  background: #d2e4ff;
+  color: #1e4b8f;
   font-size: 10.5px;
   font-weight: 700;
   display: inline-flex;
@@ -1484,6 +1486,44 @@ body {
   justify-content: center;
 }
 .bnav-item.active .bnav-badge { background: var(--xy-accent); color: #fff; }
+
+/* 修正 iOS Safari input[type="date"] 在 Grid 內凸出與重疊 */
+.tr-ctrl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.tr-ctrl-grid > div { min-width: 0; }
+.tr-ctrl-full { grid-column: 1 / -1; }
+input[type="date"].text-inp {
+  width: 100%; max-width: 100%; min-width: 0;
+  display: block; box-sizing: border-box;
+  -webkit-appearance: none; appearance: none;
+  min-height: 42px; text-align: left;
+}
+.tr-ctrl-grid .sel-inp { width: 100%; max-width: 100%; min-width: 0; }
+
+/* 流日四柱顯示卡 */
+.tr-pillars-box {
+  margin: 8px 0 10px;
+  padding: 10px 8px;
+  background: #f5f9ff;
+  border: 1px solid #d4e4fb;
+  border-radius: 11px;
+}
+.tr-pillars-hd {
+  font-size: var(--xy-fs-xs); font-weight: 700; color: #1e4b8f;
+  margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.tr-pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tr-pillar-col {
+  background: #fff; border: 1px solid #dfe9f7; border-radius: 9px;
+  padding: 6px 4px; text-align: center;
+}
+.tr-pillar-col.is-day { border-color: #1a6fd4; background: #eef5ff; }
+.tr-pillar-lbl { font-size: 11px; color: #5f6673; font-weight: 700; }
+.tr-pillar-gz { font-size: 21px; font-weight: 800; line-height: 1.25; margin: 2px 0; }
+.tr-pillar-tg { font-size: 11px; color: #555c6a; }
+.tr-natal-mini {
+  margin-top: 7px; padding-top: 6px; border-top: 1px dashed #d4e2f5;
+  display: flex; justify-content: space-around; gap: 4px; font-size: 11.5px; color: #555c6a; flex-wrap: wrap;
+}
 
 /* 卡片與文字視覺降噪 + 大字舒適閱讀 */
 .card {
@@ -5298,8 +5338,8 @@ body {
 
     const sortedDesc = [...allDays].sort((a, b) => b.score - a.score || a.day - b.day);
     const sortedAsc = [...allDays].sort((a, b) => a.score - b.score || a.day - b.day);
-    const topFavorable = sortedDesc.slice(0, 4);
-    const topCaution = sortedAsc.slice(0, 4);
+    const topFavorable = sortedDesc.slice(0, 4).sort((a, b) => a.day - b.day);
+    const topCaution = sortedAsc.slice(0, 4).sort((a, b) => a.day - b.day);
 
     // 掃描當日全部 13 時辰節奏
     const dayHours = (fullOverlay.flowHoursList || []).map((h, idx) => {
@@ -7226,7 +7266,44 @@ create policy "Users can delete their own chart links"
     });
   }
 
-  function switchTab(tab) {
+  let handlingPopState = false;
+  let lastBackWarnTs = 0;
+
+  function initMobileHistoryGuard() {
+    if (typeof history === 'undefined' || !history.replaceState) return;
+    try {
+      history.replaceState({ xyGuard: true, tab: 'input' }, '');
+      history.pushState({ xyApp: true, tab: 'input' }, '');
+    } catch (_) {}
+    window.addEventListener('popstate', (ev) => {
+      const openMasks = ['moreSheet', 'palaceSheet', 'authModal', 'editModal', 'delModal', 'testModal']
+        .map(id => $(id))
+        .filter(el => el && el.classList.contains('show'));
+      if (openMasks.length) {
+        openMasks.forEach(el => el.classList.remove('show'));
+        try { history.pushState({ xyApp: true, tab: state.activeTab }, ''); } catch (_) {}
+        return;
+      }
+      const st = ev.state;
+      if (st && st.xyApp && st.tab && st.tab !== state.activeTab) {
+        handlingPopState = true;
+        switchTab(st.tab, true);
+        handlingPopState = false;
+        return;
+      }
+      if (st && st.xyGuard) {
+        const nowTs = Date.now();
+        if (nowTs - lastBackWarnTs > 2200) {
+          lastBackWarnTs = nowTs;
+          try { history.pushState({ xyApp: true, tab: state.activeTab }, ''); } catch (_) {}
+          showToast('再按一次返回即可離開「玄應紫微」');
+        }
+      }
+    });
+  }
+
+  function switchTab(tab, fromPopState = false) {
+    const prevTab = state.activeTab;
     state.activeTab = tab;
     if (tab === 'chart' || tab === 'transit') state.lastChartSubTab = tab;
     if (tab === 'ai' || tab === 'synastry') state.lastAnalysisSubTab = tab;
@@ -7244,6 +7321,9 @@ create policy "Users can delete their own chart links"
     if (subAnalysis) subAnalysis.style.display = (tab === 'ai' || tab === 'synastry') ? 'block' : 'none';
 
     if (tab === 'transit') renderTransitTab();
+    if (!fromPopState && !handlingPopState && prevTab !== tab && typeof history !== 'undefined' && history.pushState) {
+      try { history.pushState({ xyApp: true, tab }, ''); } catch (_) {}
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -9086,7 +9166,7 @@ create policy "Users can delete their own chart links"
   // =========================================================================
   // 7.5 流月・流日・流時細部運勢分析分頁（流運）
   // =========================================================================
-  function renderTransitLayerCard(layer) {
+  function renderTransitLayerCard(layer, report, ast) {
     if (!layer) return '';
     const sihuaTypes = [
       { key: '祿', cls: 't-lu', label: '化祿' },
@@ -9104,6 +9184,47 @@ create policy "Users can delete their own chart links"
       `;
     }).join('');
 
+    let dayFourPillarsHtml = '';
+    if (layer.layerType === 'day' && report && ast) {
+      const lnInfo = report.overlay.liunianInfo || {};
+      const lyInfo = report.overlay.liuyueInfo || {};
+      const lrInfo = report.overlay.liuriInfo || {};
+      const lsInfo = report.overlay.liushiInfo || {};
+      const pillars = [
+        { lbl: '流年', gz: lnInfo.ganzhi || '—', stemWx: lnInfo.stemWx, branchWx: lnInfo.branchWx, sub: `${lnInfo.year || ''}年`, isDay: false },
+        { lbl: '流月', gz: lyInfo.ganzhi || '—', stemWx: lyInfo.stemWx, branchWx: lyInfo.branchWx, sub: lyInfo.monthName || '', isDay: false },
+        { lbl: '流日', gz: lrInfo.ganzhi || '—', stemWx: lrInfo.stemWx, branchWx: lrInfo.branchWx, sub: lrInfo.dayName || '', isDay: true },
+        { lbl: '流時', gz: lsInfo.ganzhi || '—', stemWx: lsInfo.stemWx, branchWx: lsInfo.branchWx, sub: lsInfo.name || '', isDay: false }
+      ];
+      const fpJq = ast.resolved?.fourPillars?.jieqi;
+      const natalHtml = fpJq ? `
+        <div class="tr-natal-mini">
+          <span>原局四柱：</span>
+          <span>年 <strong class="wx-${fpJq.year.stemWx}">${fpJq.year.stem}</strong><strong class="wx-${fpJq.year.branchWx}">${fpJq.year.branch}</strong></span>
+          <span>月 <strong class="wx-${fpJq.month.stemWx}">${fpJq.month.stem}</strong><strong class="wx-${fpJq.month.branchWx}">${fpJq.month.branch}</strong></span>
+          <span>日 <strong class="wx-${fpJq.day.stemWx}">${fpJq.day.stem}</strong><strong class="wx-${fpJq.day.branchWx}">${fpJq.day.branch}</strong></span>
+          <span>時 <strong class="wx-${fpJq.hour.stemWx}">${fpJq.hour.stem}</strong><strong class="wx-${fpJq.hour.branchWx}">${fpJq.hour.branch}</strong></span>
+        </div>` : '';
+      dayFourPillarsHtml = `
+        <div class="tr-pillars-box">
+          <div class="tr-pillars-hd">
+            <span>🏛️ 當日流運四柱（流年・流月・流日・流時）</span>
+            <span style="font-weight:500;color:#555c6a;">${escapeHtml(lrInfo.solarLabel ? `西曆 ${lrInfo.solar?.year}/${lrInfo.solarLabel}` : '')}</span>
+          </div>
+          <div class="tr-pillars-grid">
+            ${pillars.map(p => `
+              <div class="tr-pillar-col${p.isDay ? ' is-day' : ''}">
+                <div class="tr-pillar-lbl">${p.lbl}</div>
+                <div class="tr-pillar-gz">${p.gz.length >= 2 ? `<span class="wx-${p.stemWx || ''}">${p.gz[0]}</span><span class="wx-${p.branchWx || ''}">${p.gz[1]}</span>` : '—'}</div>
+                <div class="tr-pillar-tg">${escapeHtml(p.sub)}</div>
+              </div>
+            `).join('')}
+          </div>
+          ${natalHtml}
+        </div>
+      `;
+    }
+
     const eventsHtml = layer.events.map(ev => {
       const cls = ev.type === 'good' ? 'ev-good' : (ev.type === 'warn' ? 'ev-warn' : (ev.type === 'alert' ? 'ev-alert' : ''));
       return `<div class="tr-event-item ${cls}"><span class="tr-event-tag">【${escapeHtml(ev.tag)}】</span>${escapeHtml(ev.text)}</div>`;
@@ -9118,14 +9239,15 @@ create policy "Users can delete their own chart links"
           <span>${layer.icon} ${layer.layerLabel}深度解析｜${escapeHtml(layer.titleLabel)}</span>
           <span class="badge ${layer.badgeClass}">${layer.score} 分・${layer.level}</span>
         </div>
-        <div style="font-size:12px;color:#555b66;margin-bottom:6px;line-height:1.55;">
+        ${dayFourPillarsHtml}
+        <div style="font-size:var(--xy-fs-xs);color:#555b66;margin-bottom:6px;line-height:1.55;">
           <strong>疊宮位置：</strong>本命「${escapeHtml(layer.mingPalaceName)}」（${escapeHtml(layer.mingBranchName)}宮）｜
           <strong>${layer.isEmptyMing ? '借對宮主星' : '主星'}：</strong>${escapeHtml(layer.majorStars.join('、') || '無主星')}
           ${layer.luckyHits.length ? `｜<span style="color:#1b8a4e;">吉星：${escapeHtml(layer.luckyHits.join('、'))}</span>` : ''}
           ${layer.shaHits.length ? `｜<span style="color:#c83e32;">張力星：${escapeHtml(layer.shaHits.join('、'))}</span>` : ''}
         </div>
         <div class="tr-sihua-row">${sihuaHtml}</div>
-        <div style="font-size:12px;font-weight:700;color:#2c313a;margin-top:8px;">📌 可能發生的具體事件與情境</div>
+        <div style="font-size:var(--xy-fs-sm);font-weight:700;color:#2c313a;margin-top:8px;">📌 可能發生的具體事件與情境</div>
         <div class="tr-event-list">${eventsHtml}</div>
         <div class="tr-dodont-grid">
           <div class="tr-do-box">
@@ -9187,7 +9309,7 @@ create policy "Users can delete their own chart links"
           <strong>🟢 ${escapeHtml(d.dayName)} (${escapeHtml(d.solarLabel)})</strong>
           <span style="color:#1b8a4e;font-weight:700;">${d.score}分</span>
         </div>
-        <div style="color:#555b66;font-size:11px;margin-top:2px;">${escapeHtml(d.ganzhi)}｜疊${escapeHtml(d.palaceName)}・祿入${escapeHtml(d.luPalace)}</div>
+        <div style="color:#555b66;font-size:11.5px;margin-top:2px;">${escapeHtml(d.ganzhi)}｜疊${escapeHtml(d.palaceName)}・祿入${escapeHtml(d.luPalace)}</div>
       </button>
     `).join('');
 
@@ -9197,24 +9319,24 @@ create policy "Users can delete their own chart links"
           <strong>🟠 ${escapeHtml(d.dayName)} (${escapeHtml(d.solarLabel)})</strong>
           <span style="color:#c83e32;font-weight:700;">${d.score}分</span>
         </div>
-        <div style="color:#555b66;font-size:11px;margin-top:2px;">${escapeHtml(d.ganzhi)}｜疊${escapeHtml(d.palaceName)}・忌入${escapeHtml(d.jiPalace)}${d.hasDoubleJi ? '⚡疊忌' : ''}</div>
+        <div style="color:#555b66;font-size:11.5px;margin-top:2px;">${escapeHtml(d.ganzhi)}｜疊${escapeHtml(d.palaceName)}・忌入${escapeHtml(d.jiPalace)}${d.hasDoubleJi ? '⚡疊忌' : ''}</div>
       </button>
     `).join('');
 
     const hoursStripHtml = report.dayHours.map(h => `
       <button type="button" class="tr-hour-cell${h.idx === state.overlay.liushiIdx ? ' active' : ''}" data-tr-hour="${h.idx}">
         <div style="font-weight:700;color:#1f2329;">${escapeHtml(h.name)}</div>
-        <div style="font-size:9.5px;color:#7a818f;">${escapeHtml(h.range)}</div>
+        <div style="font-size:10px;color:#7a818f;">${escapeHtml(h.range)}</div>
         <div style="font-weight:700;color:${h.color};margin-top:2px;">${h.icon} ${h.score}</div>
-        <div style="font-size:9.5px;color:#555b66;">${escapeHtml(h.palaceName)}</div>
+        <div style="font-size:10px;color:#555b66;">${escapeHtml(h.palaceName)}</div>
       </button>
     `).join('');
 
     const focus = state.transitFocusLayer || 'month';
     const layerCardsHtml = [
-      (focus === 'all' || focus === 'month') ? renderTransitLayerCard(report.monthAnalysis) : '',
-      (focus === 'all' || focus === 'day') ? renderTransitLayerCard(report.dayAnalysis) : '',
-      (focus === 'all' || focus === 'hour') ? renderTransitLayerCard(report.hourAnalysis) : ''
+      (focus === 'all' || focus === 'month') ? renderTransitLayerCard(report.monthAnalysis, report, ast) : '',
+      (focus === 'all' || focus === 'day') ? renderTransitLayerCard(report.dayAnalysis, report, ast) : '',
+      (focus === 'all' || focus === 'hour') ? renderTransitLayerCard(report.hourAnalysis, report, ast) : ''
     ].join('');
 
     const showRadarCard = (focus === 'month' || focus === 'all' || state.transitRadarOpen);
@@ -9241,9 +9363,9 @@ create policy "Users can delete their own chart links"
         </div>
 
         <div class="tr-ctrl-grid" id="trPickerBox" style="display:${state.transitPickerOpen ? 'grid' : 'none'};margin-top:10px;">
-          <div>
-            <label class="form-label" for="trSolarPicker">西曆快選日期</label>
-            <input type="date" id="trSolarPicker" class="text-inp" value="${dateVal}" min="1900-01-01" max="2100-12-31" style="padding:7px 8px;" />
+          <div class="tr-ctrl-full">
+            <label class="form-label" for="trSolarPicker">西曆快選日期（自動換算農曆流月與流日）</label>
+            <input type="date" id="trSolarPicker" class="text-inp" value="${dateVal}" min="1900-01-01" max="2100-12-31" style="padding:8px 10px;" />
           </div>
           <div>
             <label class="form-label" for="trYearSel">流年</label>
@@ -9307,7 +9429,7 @@ create policy "Users can delete their own chart links"
 
       <div class="card">
         <div class="sec-title" id="btnTrToggleRadar" style="cursor:pointer;margin-bottom:${showRadarCard ? '12px' : '0'};">
-          <span>📅 本月重點日雷達（順風日／留意日）</span>
+          <span>📅 本月重點日雷達（依日期排序）</span>
           <span style="font-size:var(--xy-fs-xs);color:#1a6fd4;font-weight:700;">${showRadarCard ? '收起 ▴' : '展開 ▾'}</span>
         </div>
         <div style="display:${showRadarCard ? 'block' : 'none'};">
@@ -9365,6 +9487,7 @@ create policy "Users can delete their own chart links"
       state.transitAiText = '';
       renderChartTab();
       renderTransitTab();
+      showToast(`已切換至 ${sy}/${sm}/${sd}（農曆${lu.monthName}${lu.dayName}）`);
     });
     $('trYearSel')?.addEventListener('change', (e) => {
       state.overlay.liunianYear = parseInt(e.target.value, 10);
@@ -9866,6 +9989,7 @@ create policy "Users can delete their own chart links"
 
   // 啟動初始化（不預先填入示範命例，待使用者輸入、點「填入示範生辰」或從「記錄」載入）
   try { applyFontSize(localStorage.getItem('xuanying_font_size') || 'md'); } catch (_) { applyFontSize('md'); }
+  initMobileHistoryGuard();
   loadSynReadings();
   initFormControls();
   bindAllEvents();
