@@ -1313,47 +1313,387 @@ body {
 
 /* 窄螢幕手機優化 (360px-440px) */
 @media (max-width: 440px) {
-  .wrap { padding: 6px; }
-  .card { padding: 10px 8px; }
-  .tab { font-size: 11.5px; padding: 10px 1px; letter-spacing: -0.3px; }
-  .major-item { font-size: 14px; }
-  .palace-title-big { font-size: 13px; }
-  .palace-cell { min-height: 132px; padding: 4px 4px 3px; }
-  .strip-lbl { width: 28px; font-size: 9px; }
-  .strip-item { min-width: 48px; }
+  .wrap { padding: 8px; }
+  .card { padding: 14px 12px; }
+  .major-item { font-size: 14.5px; }
+  .palace-title-big { font-size: 13.5px; }
+  .palace-cell { min-height: 132px; padding: 5px 4px 4px; }
+  .strip-lbl { width: 30px; font-size: 10px; }
+  .strip-item { min-width: 52px; }
   .tr-sihua-row { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ============================================================================
+   玄應 Mobile-Native 大字清爽版設計系統（Pillar 1–5 全面重整）
+   ============================================================================ */
+:root {
+  --xy-bg: #f5f6f8;
+  --xy-surface: #ffffff;
+  --xy-border: #e6e9ef;
+  --xy-ink: #1d2129;
+  --xy-muted: #5f6673;
+  --xy-accent: #1a6fd4;
+  --xy-fs-body: 15px;
+  --xy-fs-sm: 13.5px;
+  --xy-fs-xs: 12.5px;
+  --xy-fs-title: 16.5px;
+  --xy-lh: 1.65;
+}
+html[data-font="sm"] {
+  --xy-fs-body: 13.5px;
+  --xy-fs-sm: 12.5px;
+  --xy-fs-xs: 11.5px;
+  --xy-fs-title: 15px;
+  --xy-lh: 1.55;
+}
+html[data-font="md"] {
+  --xy-fs-body: 15px;
+  --xy-fs-sm: 13.5px;
+  --xy-fs-xs: 12.5px;
+  --xy-fs-title: 16.5px;
+  --xy-lh: 1.65;
+}
+html[data-font="lg"] {
+  --xy-fs-body: 17px;
+  --xy-fs-sm: 15.5px;
+  --xy-fs-xs: 14px;
+  --xy-fs-title: 18.5px;
+  --xy-lh: 1.75;
+}
+
+body {
+  background: var(--xy-bg);
+  color: var(--xy-ink);
+  font-size: var(--xy-fs-body);
+  line-height: var(--xy-lh);
+  padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+}
+.wrap {
+  max-width: 780px;
+  padding: 10px 10px 16px;
+}
+
+/* 極簡頂欄 */
+.appbar {
+  background: #1d2028;
+  padding: 11px 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.appbar .title { font-size: 17px; letter-spacing: 0.2px; }
+.appbar .sub { font-size: 12px; color: #b9beca; margin-top: 2px; }
+.iconbtn {
+  padding: 7px 12px;
+  font-size: 13.5px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.13);
+}
+.iconbtn-more {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+/* 頁內次分頁膠囊 */
+.subnav-wrap {
+  background: rgba(245, 246, 248, 0.94);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 56px;
+  z-index: 24;
+  padding: 8px 10px 4px;
+}
+.subnav-pills {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  background: #e8ebf1;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 4px;
+}
+.subnav-pill {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #555c6a;
+  font-size: var(--xy-fs-sm);
+  font-weight: 700;
+  padding: 9px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.subnav-pill.active {
+  background: #fff;
+  color: var(--xy-accent);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* 底部 5 大主分頁導覽列 */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #e3e6ed;
+  padding: 4px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05);
+}
+.bnav-item {
+  flex: 1;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+  color: #6b7280;
+  cursor: pointer;
+  position: relative;
+  min-height: 52px;
+}
+.bnav-ico { font-size: 20px; line-height: 1.1; }
+.bnav-lbl { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
+.bnav-item.active { color: var(--xy-accent); }
+.bnav-item.active .bnav-lbl { font-weight: 800; }
+.bnav-badge {
+  position: absolute;
+  top: 3px;
+  right: calc(50% - 24px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e8ebf1;
+  color: #4b5563;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bnav-item.active .bnav-badge { background: var(--xy-accent); color: #fff; }
+
+/* 卡片與文字視覺降噪 + 大字舒適閱讀 */
+.card {
+  border-radius: 14px;
+  padding: 15px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--xy-border);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.sec-title {
+  font-size: var(--xy-fs-title);
+  margin-bottom: 12px;
+  border-left-width: 4px;
+  padding-left: 9px;
+}
+.form-label { font-size: var(--xy-fs-sm); color: #464d59; margin-bottom: 6px; }
+.num-box input, .text-inp, .sel-inp { font-size: var(--xy-fs-body); padding-top: 10px; padding-bottom: 10px; }
+.btn-primary { font-size: var(--xy-fs-body); padding: 12px 16px; border-radius: 11px; }
+.btn-secondary { font-size: var(--xy-fs-xs); padding: 7px 11px; border-radius: 9px; }
+.ai-content, .ai-content p, .ai-content li { font-size: var(--xy-fs-body); line-height: var(--xy-lh); }
+.ai-content h2 { font-size: calc(var(--xy-fs-title) + 1px); margin: 16px 0 8px; }
+.ai-content h3 { font-size: var(--xy-fs-title); margin: 13px 0 6px; }
+.tr-event-item { font-size: var(--xy-fs-sm); line-height: var(--xy-lh); border-radius: 10px; padding: 10px 12px; }
+.tr-event-tag { font-size: var(--xy-fs-xs); }
+.tr-do-box, .tr-dont-box { font-size: var(--xy-fs-sm); line-height: var(--xy-lh); border-radius: 10px; padding: 11px 13px; border: none; }
+.tr-sihua-chip { font-size: var(--xy-fs-xs); padding: 8px 6px; border-radius: 9px; }
+.tr-radar-chip { font-size: var(--xy-fs-xs); padding: 9px 11px; border-radius: 10px; }
+.tr-hour-cell { min-width: 74px; padding: 8px 6px; font-size: var(--xy-fs-xs); border-radius: 10px; }
+.rec-card { padding: 13px 14px; border-radius: 12px; }
+.rec-name { font-size: var(--xy-fs-title); }
+.rec-dates, .rec-note { font-size: var(--xy-fs-xs); line-height: 1.55; }
+.note-ta { font-size: var(--xy-fs-body); line-height: var(--xy-lh); }
+
+/* 紫微十二宮「清晰盤模式」（預設隱藏雜曜與長生博士，放大主星與宮名） */
+.zw-board.mode-clean .minor-row,
+.zw-board.mode-clean .palace-bar-sub { display: none; }
+.zw-board.mode-clean .palace-cell { min-height: 116px; padding: 6px 5px 5px; }
+.zw-board.mode-clean .major-item { font-size: calc(var(--xy-fs-body) + 0.5px); font-weight: 800; line-height: 1.3; }
+.zw-board.mode-clean .aux-star,
+.zw-board.mode-clean .sha-star { font-size: 11.5px; }
+.zw-board.mode-clean .palace-title-big { font-size: 14px; font-weight: 800; }
+.zw-board.mode-clean .palace-gz { font-size: 12px; }
+.fp-bar { border-radius: 10px 10px 0 0; padding: 8px 10px; font-size: 13px; }
+.fp-bar button { padding: 5px 10px; font-size: 12px; border-radius: 14px; }
+.fp-bar button.is-active { background: var(--xy-accent); color: #fff; }
+
+/* 精簡宮位摘要卡（點擊展開大字 Bottom Sheet） */
+.palace-peek-bar {
+  margin-top: 8px;
+  padding: 11px 13px;
+  background: #f4f7fc;
+  border: 1px solid #d5e2f5;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+.palace-peek-bar:active { background: #e8f0fc; }
+.palace-peek-title { font-size: var(--xy-fs-body); font-weight: 800; color: #1d2129; }
+.palace-peek-sub { font-size: var(--xy-fs-xs); color: #555c6a; margin-top: 2px; }
+.palace-peek-cta { font-size: var(--xy-fs-xs); font-weight: 700; color: var(--xy-accent); white-space: nowrap; }
+
+/* 流運頁摺疊時間膠囊 */
+.tr-time-capsule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 13px;
+  background: #f4f7fc;
+  border: 1px solid #d5e2f5;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.tr-time-capsule-main { font-size: var(--xy-fs-body); font-weight: 700; color: #1d2129; }
+.tr-time-capsule-sub { font-size: var(--xy-fs-xs); color: #555c6a; margin-top: 2px; }
+
+/* 原生感 Bottom Sheet */
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(17, 22, 31, 0.45);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-mask.show { display: flex; }
+.sheet-panel {
+  width: min(100%, 560px);
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.16);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+.sheet-panel-tall { max-height: 86vh; }
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #d5d9e2;
+  margin: 0 auto 10px;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--xy-fs-title);
+  font-weight: 800;
+  color: #1d2129;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef0f4;
+}
+.sheet-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f4f8;
+  color: #555c6a;
+  font-size: 20px;
+  cursor: pointer;
+}
+.sheet-body {
+  overflow-y: auto;
+  padding-top: 10px;
+  font-size: var(--xy-fs-sm);
+  line-height: var(--xy-lh);
+}
+.sheet-section { padding: 12px 0; border-bottom: 1px solid #eef0f4; }
+.sheet-sec-lbl { font-size: var(--xy-fs-xs); font-weight: 700; color: #5f6673; margin-bottom: 8px; }
+.font-seg {
+  display: flex;
+  background: #eef1f6;
+  padding: 4px;
+  border-radius: 11px;
+  gap: 4px;
+}
+.font-seg-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 6px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #555c6a;
+  cursor: pointer;
+}
+.font-seg-btn.active {
+  background: #fff;
+  color: var(--xy-accent);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.sheet-actions { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+.sheet-action-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #eaecf0;
+  border-radius: 11px;
+  background: #fafbfc;
+  color: #1d2129;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.sheet-action-btn:active { background: #edf3fc; border-color: #bad4f7; }
+
+.toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); font-size: 13.5px; }
 
 </style>
 </head>
 <body>
 
-  <!-- 頂部導覽列 (Sticky AppBar) -->
+  <!-- 頂部極簡導覽列 (Sticky Native AppBar) -->
   <header class="appbar">
     <div class="appbar-left">
       <div class="title" id="hdName">玄應紫微</div>
       <div class="sub" id="hdSub">請輸入生辰排盤或由「記錄」載入</div>
     </div>
     <div class="appbar-actions">
-      <button type="button" class="iconbtn" id="btnTopNew" title="新增排盤">＋排盤</button>
-      <button type="button" class="iconbtn" id="btnExportJson" title="匯出 JSON 備份">⬇匯出</button>
-      <button type="button" class="iconbtn" id="btnImportJson" title="匯入 JSON 備份">⬆匯入</button>
-      <button type="button" class="iconbtn" id="btnSelfTest" title="執行排盤核心自檢">🧪自檢</button>
       <button type="button" class="iconbtn" id="accountAction" title="本機模式：點擊登入玄應帳戶，與「玄應八字」互通命盤">帳戶</button>
+      <button type="button" class="iconbtn iconbtn-more" id="btnMoreMenu" aria-label="更多功能與字體設定" title="字體大小、匯出匯入與工具">⋯</button>
       <input type="file" id="importFileInp" accept=".json" style="display:none" />
     </div>
   </header>
 
-  <!-- 主分頁切換 (Sticky Tabs) -->
-  <nav class="tabs" aria-label="主功能分頁">
-    <button type="button" class="tab active" data-t="input" id="tab-input">排盤</button>
-    <button type="button" class="tab" data-t="chart" id="tab-chart">命盤</button>
-    <button type="button" class="tab" data-t="transit" id="tab-transit">流運</button>
-    <button type="button" class="tab" data-t="synastry" id="tab-synastry">合盤</button>
-    <button type="button" class="tab" data-t="ai" id="tab-ai">解盤</button>
-    <button type="button" class="tab" data-t="notes" id="tab-notes">評論</button>
-    <button type="button" class="tab" data-t="history" id="tab-history">記錄<span class="tab-badge" id="recordCountBadge">0</span></button>
-  </nav>
+  <!-- 頁內次分頁膠囊（僅於對應主分頁顯示） -->
+  <div class="subnav-wrap" id="subnav-chart" style="display:none;">
+    <div class="subnav-pills">
+      <button type="button" class="subnav-pill tab active" data-t="chart" id="tab-chart">🧭 本命盤</button>
+      <button type="button" class="subnav-pill tab" data-t="transit" id="tab-transit">📅 流運詳析</button>
+    </div>
+  </div>
+  <div class="subnav-wrap" id="subnav-analysis" style="display:none;">
+    <div class="subnav-pills">
+      <button type="button" class="subnav-pill tab active" data-t="ai" id="tab-ai">✨ 戰略解盤</button>
+      <button type="button" class="subnav-pill tab" data-t="synastry" id="tab-synastry">🤝 雙人合盤</button>
+    </div>
+  </div>
 
   <main class="wrap">
     <!-- ============ 分頁 1：排盤輸入 ============ -->
@@ -1633,12 +1973,14 @@ body {
 
         <div class="fp-bar">
           <span id="boardBarTitle">紫微斗數十二宮方盤</span>
-          <div style="display:flex;gap:5px;">
-            <button type="button" id="btnLocateNow">歲運定位 (此刻)</button>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="btnClarityToggle" title="切換清晰大字盤或完整雜曜盤">清晰盤</button>
+            <button type="button" id="btnToggleOvBar" title="展開或收起疊盤四化開關">疊盤 ▾</button>
+            <button type="button" id="btnLocateNow">此刻</button>
           </div>
         </div>
 
-        <div class="fp-ctrl-bar">
+        <div class="fp-ctrl-bar" id="fpCtrlBar" style="display:none;">
           <div class="fp-ctrl-group">
             <span class="fp-ctrl-lbl">疊盤四化：</span>
             <button type="button" class="fp-toggle" id="togDaxian">大限</button>
@@ -1908,6 +2250,68 @@ body {
         <div style="color:#555b66;margin-top:3px;">在 Supabase SQL Editor 貼上執行一次，即可建立獨立紫微表與跨系統關聯表（不影響原有 <code>bazi_charts</code> 資料）：</div>
         <pre id="sqlSetupCode"></pre>
       </div>
+    </div>
+  </div>
+
+  <!-- 底部 5 大主分頁導覽列 (Native Mobile Bottom Tab Bar) -->
+  <nav class="bottom-nav" aria-label="底部主分頁">
+    <button type="button" class="bnav-item active" data-nav="input" id="bnav-input">
+      <span class="bnav-ico">✏️</span>
+      <span class="bnav-lbl">排盤</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="chart" id="bnav-chart">
+      <span class="bnav-ico">🧭</span>
+      <span class="bnav-lbl">命盤</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="analysis" id="bnav-analysis">
+      <span class="bnav-ico">✨</span>
+      <span class="bnav-lbl">分析</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="notes" id="bnav-notes">
+      <span class="bnav-ico">📝</span>
+      <span class="bnav-lbl">筆記</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="history" id="bnav-history">
+      <span class="bnav-ico">🗂️</span>
+      <span class="bnav-lbl">記錄</span>
+      <span class="bnav-badge" id="recordCountBadge">0</span>
+    </button>
+  </nav>
+
+  <!-- 更多功能與字體大小 Bottom Sheet -->
+  <div class="sheet-mask" id="moreSheet" role="dialog" aria-modal="true" aria-label="更多功能與顯示設定">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span>顯示與工具</span>
+        <button type="button" class="sheet-close" id="btnCloseMoreSheet" aria-label="關閉">×</button>
+      </div>
+      <div class="sheet-section">
+        <div class="sheet-sec-lbl">全站字體大小（即時套用並記憶）</div>
+        <div class="font-seg" id="fontSizeSeg">
+          <button type="button" class="font-seg-btn" data-font="sm">標準</button>
+          <button type="button" class="font-seg-btn active" data-font="md">舒適</button>
+          <button type="button" class="font-seg-btn" data-font="lg">大字</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="sheet-action-btn" id="btnTopNew"><span>＋</span><span>新增排盤</span></button>
+        <button type="button" class="sheet-action-btn" id="btnExportJson"><span>⬇</span><span>匯出 JSON 備份</span></button>
+        <button type="button" class="sheet-action-btn" id="btnImportJson"><span>⬆</span><span>匯入 JSON 備份</span></button>
+        <button type="button" class="sheet-action-btn" id="btnSelfTest"><span>🧪</span><span>執行排盤核心自檢</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 宮位詳情與三方四正 Bottom Sheet -->
+  <div class="sheet-mask" id="palaceSheet" role="dialog" aria-modal="true" aria-label="宮位詳情與三方四正">
+    <div class="sheet-panel sheet-panel-tall">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span id="palaceSheetTitle">宮位詳情與三方四正</span>
+        <button type="button" class="sheet-close" id="btnClosePalaceSheet" aria-label="關閉">×</button>
+      </div>
+      <div id="palaceSheetBody" class="sheet-body"></div>
     </div>
   </div>
 
@@ -6744,7 +7148,14 @@ create policy "Users can delete their own chart links"
     synRelType: 'partner',
     synYear: initialNow.y,
     synReadings: {},
-    transitFocusLayer: 'all', // 'all' | 'month' | 'day' | 'hour'
+    fontSize: 'md',             // 'sm' | 'md' | 'lg'
+    chartClarityMode: 'clean',  // 'clean' (清晰大字盤) | 'full' (全星雜曜盤)
+    ovBarExpanded: false,
+    lastChartSubTab: 'chart',
+    lastAnalysisSubTab: 'ai',
+    transitFocusLayer: 'month', // 'month' (預設流月聚焦) | 'day' | 'hour' | 'all'
+    transitPickerOpen: false,
+    transitRadarOpen: false,
     transitAiText: '',
     currentRecordId: null,
     currentAstrolabe: null,
@@ -6805,10 +7216,33 @@ create policy "Users can delete their own chart links"
     return parseInt(s, 10);
   }
 
+  function applyFontSize(sz) {
+    const valid = ['sm', 'md', 'lg'].includes(sz) ? sz : 'md';
+    state.fontSize = valid;
+    document.documentElement.setAttribute('data-font', valid);
+    try { localStorage.setItem('xuanying_font_size', valid); } catch (_) {}
+    document.querySelectorAll('#fontSizeSeg .font-seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.font === valid);
+    });
+  }
+
   function switchTab(tab) {
     state.activeTab = tab;
+    if (tab === 'chart' || tab === 'transit') state.lastChartSubTab = tab;
+    if (tab === 'ai' || tab === 'synastry') state.lastAnalysisSubTab = tab;
+
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.t === tab));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `p-${tab}`));
+
+    const bnavGroup = (tab === 'chart' || tab === 'transit') ? 'chart'
+      : ((tab === 'ai' || tab === 'synastry') ? 'analysis' : tab);
+    document.querySelectorAll('.bnav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === bnavGroup));
+
+    const subChart = $('subnav-chart');
+    const subAnalysis = $('subnav-analysis');
+    if (subChart) subChart.style.display = (tab === 'chart' || tab === 'transit') ? 'block' : 'none';
+    if (subAnalysis) subAnalysis.style.display = (tab === 'ai' || tab === 'synastry') ? 'block' : 'none';
+
     if (tab === 'transit') renderTransitTab();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -7530,6 +7964,19 @@ create policy "Users can delete their own chart links"
     `;
 
     const board = $('astrolabeBoard');
+    board.classList.toggle('mode-clean', state.chartClarityMode === 'clean');
+    const clarBtn = $('btnClarityToggle');
+    if (clarBtn) {
+      clarBtn.textContent = state.chartClarityMode === 'clean' ? '清晰盤' : '全星盤';
+      clarBtn.classList.toggle('is-active', state.chartClarityMode === 'clean');
+    }
+    const ovBar = $('fpCtrlBar');
+    const ovBtn = $('btnToggleOvBar');
+    if (ovBar) ovBar.style.display = state.ovBarExpanded ? 'flex' : 'none';
+    if (ovBtn) {
+      ovBtn.textContent = state.ovBarExpanded ? '疊盤 ▴' : '疊盤 ▾';
+      ovBtn.classList.toggle('is-active', state.ovBarExpanded);
+    }
     board.innerHTML = cellsHtml + centerHtml;
     board.querySelectorAll('.palace-cell').forEach(cell => {
       const pick = () => {
@@ -7761,17 +8208,39 @@ create policy "Users can delete their own chart links"
       return `${p.stem}干<strong>${f.star}化${f.type}</strong> → 入【${f.targetPalaceName}】${selfNote}`;
     }).join('；');
 
-    $('palaceDetailTip').innerHTML = `
-      <div class="tip-head">
-        <span>【宮位詳情與三方四正】${p.ganzhi}・${p.name} ${p.isShen ? '（身宮）' : ''} ${p.isLaiYinPrimary ? '（來因宮）' : ''}</span>
-        <span style="font-size:11px;font-weight:500;">大限：${p.daxian.rangeText}歲 ｜ 太歲神煞：${p.taisui}</span>
+    const detailHtml = `
+      <div class="tip-head" style="border-radius:8px;margin-bottom:8px;">
+        <span>${p.ganzhi}・${p.name} ${p.isShen ? '（身宮）' : ''} ${p.isLaiYinPrimary ? '（來因宮）' : ''}</span>
+        <span style="font-size:12px;font-weight:500;">大限：${p.daxian.rangeText}歲 ｜ 太歲：${p.taisui}</span>
       </div>
       <div class="tip-row"><div class="tip-k">本宮<br>${p.name}</div><div class="tip-v">${fmtPalaceSummary(p)}</div></div>
       <div class="tip-row"><div class="tip-k">對宮<br>${opp.name}</div><div class="tip-v">${fmtPalaceSummary(opp)}</div></div>
-      <div class="tip-row"><div class="tip-k">三合<br>會照</div><div class="tip-v"><div>【${t1.name}・${t1.ganzhi}】${fmtPalaceSummary(t1)}</div><div>【${t2.name}・${t2.ganzhi}】${fmtPalaceSummary(t2)}</div></div></div>
+      <div class="tip-row"><div class="tip-k">三合<br>會照</div><div class="tip-v"><div>【${t1.name}・${t1.ganzhi}】${fmtPalaceSummary(t1)}</div><div style="margin-top:4px;">【${t2.name}・${t2.ganzhi}】${fmtPalaceSummary(t2)}</div></div></div>
       <div class="tip-row"><div class="tip-k">宮干<br>飛化</div><div class="tip-v">${flyStr}</div></div>
       <div class="tip-row"><div class="tip-k">同宮<br>雜曜</div><div class="tip-v">${p.minorStars.map(s => s.name).join('、') || '無'}（${p.boshi}・${p.changsheng}）</div></div>
     `;
+
+    const sheetTitle = $('palaceSheetTitle');
+    const sheetBody = $('palaceSheetBody');
+    if (sheetTitle) sheetTitle.textContent = `${p.ganzhi}・${p.name} 詳情與三方四正`;
+    if (sheetBody) sheetBody.innerHTML = detailHtml;
+
+    const majorShort = p.majorStars.map(s => `${s.name}${s.brightness ? `(${s.brightness})` : ''}`).join('・') || '空宮（借對宮主星）';
+    $('palaceDetailTip').style.border = 'none';
+    $('palaceDetailTip').style.background = 'transparent';
+    $('palaceDetailTip').style.padding = '0';
+    $('palaceDetailTip').innerHTML = `
+      <div class="palace-peek-bar" id="btnOpenPalaceSheet" role="button" tabindex="0">
+        <div style="min-width:0;">
+          <div class="palace-peek-title">【${p.name}・${p.ganzhi}】${escapeHtml(majorShort)}</div>
+          <div class="palace-peek-sub">大限 ${p.daxian.rangeText}歲｜雜曜 ${p.minorStars.length} 顆｜三方：${t1.name}・${t2.name}・${opp.name}</div>
+        </div>
+        <span class="palace-peek-cta">詳情與雜曜 ▴</span>
+      </div>
+    `;
+    $('btnOpenPalaceSheet')?.addEventListener('click', () => {
+      $('palaceSheet')?.classList.add('show');
+    });
   }
 
   // ============ 渲染「解盤」分頁 ============
@@ -8741,104 +9210,136 @@ create policy "Users can delete their own chart links"
       </button>
     `).join('');
 
-    const focus = state.transitFocusLayer || 'all';
+    const focus = state.transitFocusLayer || 'month';
     const layerCardsHtml = [
       (focus === 'all' || focus === 'month') ? renderTransitLayerCard(report.monthAnalysis) : '',
       (focus === 'all' || focus === 'day') ? renderTransitLayerCard(report.dayAnalysis) : '',
       (focus === 'all' || focus === 'hour') ? renderTransitLayerCard(report.hourAnalysis) : ''
     ].join('');
 
+    const showRadarCard = (focus === 'month' || focus === 'all' || state.transitRadarOpen);
+    const showHourStrip = (focus === 'day' || focus === 'hour' || focus === 'all');
+    const capsuleTitle = `${curSol ? `${curSol.year}/${curSol.month}/${curSol.day}` : `${curY}年`}・農曆${report.overlay.liuyueInfo?.monthName || ''}${report.overlay.liuriInfo?.dayName || ''}`;
+    const capsuleSub = `${report.dayAnalysis.ganzhi}日・${report.overlay.liushiInfo?.name || ''} ${report.overlay.liushiInfo?.range || ''}（點擊展開切換日期與時辰）`;
+
     wrap.innerHTML = `
       <div class="card">
         <div class="sec-title">
-          <span>🧭 流月・流日・流時細部運勢分析</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" id="btnTrNow" style="padding:4px 9px;font-size:11.5px;">📍 跳至今日今時</button>
-            <button type="button" class="btn-secondary" id="btnTrCopy" style="padding:4px 9px;font-size:11.5px;">📋 複製報告</button>
+          <span>🧭 流運分析</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="btnTrNow">📍 今日今時</button>
+            <button type="button" class="btn-secondary" id="btnTrCopy">📋 複製</button>
           </div>
         </div>
 
-        <div class="tr-ctrl-grid">
+        <div class="tr-time-capsule" id="btnTrTogglePicker" role="button" tabindex="0">
+          <div style="min-width:0;">
+            <div class="tr-time-capsule-main">📅 ${escapeHtml(capsuleTitle)}</div>
+            <div class="tr-time-capsule-sub">${escapeHtml(capsuleSub)}</div>
+          </div>
+          <span style="font-size:13px;font-weight:700;color:#1a6fd4;white-space:nowrap;">${state.transitPickerOpen ? '收起 ▴' : '切換 ▾'}</span>
+        </div>
+
+        <div class="tr-ctrl-grid" id="trPickerBox" style="display:${state.transitPickerOpen ? 'grid' : 'none'};margin-top:10px;">
           <div>
             <label class="form-label" for="trSolarPicker">西曆快選日期</label>
-            <input type="date" id="trSolarPicker" class="text-inp" value="${dateVal}" min="1900-01-01" max="2100-12-31" style="padding:6px 8px;font-size:12.5px;" />
+            <input type="date" id="trSolarPicker" class="text-inp" value="${dateVal}" min="1900-01-01" max="2100-12-31" style="padding:7px 8px;" />
           </div>
           <div>
             <label class="form-label" for="trYearSel">流年</label>
-            <select id="trYearSel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${yearOpts.join('')}</select>
+            <select id="trYearSel" class="sel-inp" style="padding:7px 7px;">${yearOpts.join('')}</select>
           </div>
           <div>
             <label class="form-label" for="trMonthSel">流月（農曆）</label>
-            <select id="trMonthSel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${monthOpts}</select>
+            <select id="trMonthSel" class="sel-inp" style="padding:7px 7px;">${monthOpts}</select>
           </div>
           <div>
             <label class="form-label" for="trDaySel">流日</label>
-            <select id="trDaySel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${dayOpts}</select>
+            <select id="trDaySel" class="sel-inp" style="padding:7px 7px;">${dayOpts}</select>
           </div>
           <div>
             <label class="form-label" for="trHourSel">流時</label>
-            <select id="trHourSel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${hourOpts}</select>
+            <select id="trHourSel" class="sel-inp" style="padding:7px 7px;">${hourOpts}</select>
           </div>
         </div>
 
-        <div class="tr-summary-hero" style="margin-top:10px;">
-          <div style="flex:1;min-width:190px;">
-            <div style="font-size:13.5px;font-weight:700;color:#1f2329;">${escapeHtml(recName || '目前命盤')}・${escapeHtml(ast.school.name)}</div>
-            <div style="font-size:12px;color:#555b66;margin-top:4px;line-height:1.6;">
-              <div><strong>流月：</strong>${escapeHtml(report.monthAnalysis.titleLabel)} → 疊本命${escapeHtml(report.monthAnalysis.mingPalaceName)}（${report.monthAnalysis.score}分）</div>
-              <div><strong>流日：</strong>${escapeHtml(report.dayAnalysis.titleLabel)} → 疊本命${escapeHtml(report.dayAnalysis.mingPalaceName)}（${report.dayAnalysis.score}分）</div>
-              <div><strong>流時：</strong>${escapeHtml(report.hourAnalysis.titleLabel)} → 疊本命${escapeHtml(report.hourAnalysis.mingPalaceName)}（${report.hourAnalysis.score}分）</div>
+        <div class="tr-summary-hero" style="margin-top:12px;">
+          <div style="flex:1;min-width:185px;">
+            <div style="font-size:var(--xy-fs-body);font-weight:800;color:#1d2129;">${escapeHtml(recName || '目前命盤')}・${escapeHtml(ast.school.shortName)}</div>
+            <div style="font-size:var(--xy-fs-xs);color:#555c6a;margin-top:4px;line-height:1.65;">
+              <div><strong>流月：</strong>疊${escapeHtml(report.monthAnalysis.mingPalaceName)}（${report.monthAnalysis.score}分）</div>
+              <div><strong>流日：</strong>疊${escapeHtml(report.dayAnalysis.mingPalaceName)}（${report.dayAnalysis.score}分）</div>
+              <div><strong>流時：</strong>疊${escapeHtml(report.hourAnalysis.mingPalaceName)}（${report.hourAnalysis.score}分）</div>
             </div>
           </div>
           <div class="tr-score-ring">
             <div class="tr-score-num" style="color:${report.overallMeta.color};">${report.overallScore}</div>
             <div class="tr-score-lbl" style="color:${report.overallMeta.color};">${report.overallMeta.icon} ${report.overallMeta.level}</div>
-            <div style="font-size:10px;color:#7a818f;">綜合節奏</div>
+            <div style="font-size:11px;color:#7a818f;">綜合節奏</div>
           </div>
         </div>
 
-        <div class="tr-layer-tabs">
+        <div class="tr-layer-tabs" style="margin-bottom:0;">
+          <button type="button" class="tr-layer-btn${focus === 'month' ? ' active' : ''}" data-tr-focus="month">流月</button>
+          <button type="button" class="tr-layer-btn${focus === 'day' ? ' active' : ''}" data-tr-focus="day">流日</button>
+          <button type="button" class="tr-layer-btn${focus === 'hour' ? ' active' : ''}" data-tr-focus="hour">流時</button>
           <button type="button" class="tr-layer-btn${focus === 'all' ? ' active' : ''}" data-tr-focus="all">三層全覽</button>
-          <button type="button" class="tr-layer-btn${focus === 'month' ? ' active' : ''}" data-tr-focus="month">只看流月</button>
-          <button type="button" class="tr-layer-btn${focus === 'day' ? ' active' : ''}" data-tr-focus="day">只看流日</button>
-          <button type="button" class="tr-layer-btn${focus === 'hour' ? ' active' : ''}" data-tr-focus="hour">只看流時</button>
         </div>
       </div>
+
+      ${showHourStrip && focus === 'hour' ? `
+      <div class="card">
+        <div class="sec-title">
+          <span>🕒 當日十二時辰節奏表（點擊切換）</span>
+        </div>
+        <div class="tr-hour-strip">${hoursStripHtml}</div>
+      </div>` : ''}
 
       ${layerCardsHtml}
 
+      ${showHourStrip && focus !== 'hour' ? `
       <div class="card">
         <div class="sec-title">
-          <span>📅 本月重點日雷達（點擊日期立即切換詳情）</span>
-          <span style="font-size:11px;color:#7a818f;">農曆${escapeHtml(report.overlay.liuyueInfo?.monthName || '')} 共 ${report.monthHighlights.allDays.length} 日</span>
-        </div>
-        <div style="font-size:12px;font-weight:700;color:#1b8a4e;margin-bottom:4px;">🌟 順風把握日（適合推進重要會議、提案、簽約）</div>
-        <div class="tr-radar-grid">${favHtml}</div>
-        <div style="font-size:12px;font-weight:700;color:#c83e32;margin:10px 0 4px;">⚠️ 高張力留意日（宜多核對細節、預留緩衝與管理情緒）</div>
-        <div class="tr-radar-grid">${cautHtml}</div>
-      </div>
-
-      <div class="card">
-        <div class="sec-title">
-          <span>🕒 當日十二時辰節奏表（早子 → 亥時 → 晚子，點擊切換）</span>
-          <span style="font-size:11px;color:#7a818f;">${escapeHtml(report.dayAnalysis.titleLabel)}</span>
+          <span>🕒 當日十二時辰節奏表（點擊切換）</span>
         </div>
         <div class="tr-hour-strip">${hoursStripHtml}</div>
+      </div>` : ''}
+
+      <div class="card">
+        <div class="sec-title" id="btnTrToggleRadar" style="cursor:pointer;margin-bottom:${showRadarCard ? '12px' : '0'};">
+          <span>📅 本月重點日雷達（順風日／留意日）</span>
+          <span style="font-size:var(--xy-fs-xs);color:#1a6fd4;font-weight:700;">${showRadarCard ? '收起 ▴' : '展開 ▾'}</span>
+        </div>
+        <div style="display:${showRadarCard ? 'block' : 'none'};">
+          <div style="font-size:var(--xy-fs-sm);font-weight:700;color:#1b8a4e;margin-bottom:6px;">🌟 順風把握日（適合推進重要會議、提案、簽約）</div>
+          <div class="tr-radar-grid">${favHtml}</div>
+          <div style="font-size:var(--xy-fs-sm);font-weight:700;color:#c83e32;margin:12px 0 6px;">⚠️ 高張力留意日（宜多核對細節、預留緩衝與管理情緒）</div>
+          <div class="tr-radar-grid">${cautHtml}</div>
+        </div>
       </div>
 
       <div class="card">
         <div class="sec-title">
-          <span>✨ AI 深度流運解析（選填 Gemini API）</span>
-          <button type="button" class="btn-primary" id="btnTrAiGen" style="width:auto;margin:0;padding:6px 13px;font-size:12px;">✨ 生成 AI 流運建議</button>
+          <span>✨ AI 深度流運解析（選填）</span>
+          <button type="button" class="btn-primary" id="btnTrAiGen" style="width:auto;margin:0;padding:8px 14px;font-size:var(--xy-fs-xs);">✨ 生成 AI 建議</button>
         </div>
-        <div id="trAiLoading" style="display:none;padding:16px 8px;text-align:center;color:#1a6fd4;font-size:12.5px;">
+        <div id="trAiLoading" style="display:none;padding:16px 8px;text-align:center;color:#1a6fd4;font-size:var(--xy-fs-sm);">
           <span class="spinner"></span> 正在依實際流月／流日／流時疊盤數據深度撰寫行動建議...
         </div>
-        <div id="trAiOutput" class="ai-content">${state.transitAiText ? renderMarkdown(state.transitAiText) : '<div style="font-size:12px;color:#7a818f;">上方已由內建離線引擎完成精確四化與事件分析；若您已設定 Gemini API Key（於「解盤 → 金鑰」），可點擊右上方按鈕生成更細膩的個人化行程建議。</div>'}</div>
+        <div id="trAiOutput" class="ai-content">${state.transitAiText ? renderMarkdown(state.transitAiText) : '<div style="font-size:var(--xy-fs-xs);color:#7a818f;">上方已由內建離線引擎完成精確分析；若您已設定 Gemini API Key（於「分析 → 戰略解盤 → 金鑰」），可點擊按鈕生成更細膩的個人化行程建議。</div>'}</div>
       </div>
     `;
 
     // 綁定流運分頁互動
+    $('btnTrTogglePicker')?.addEventListener('click', () => {
+      state.transitPickerOpen = !state.transitPickerOpen;
+      renderTransitTab();
+    });
+    $('btnTrToggleRadar')?.addEventListener('click', () => {
+      if (focus === 'month' || focus === 'all') return;
+      state.transitRadarOpen = !state.transitRadarOpen;
+      renderTransitTab();
+    });
     $('btnTrNow')?.addEventListener('click', () => {
       locateNow(false);
       state.transitAiText = '';
@@ -8902,6 +9403,7 @@ create policy "Users can delete their own chart links"
     wrap.querySelectorAll('[data-tr-day]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.overlay.liuriDay = parseInt(btn.dataset.trDay, 10);
+        if (state.transitFocusLayer === 'month') state.transitFocusLayer = 'day';
         state.transitAiText = '';
         renderChartTab();
         renderTransitTab();
@@ -8962,15 +9464,48 @@ create policy "Users can delete their own chart links"
   }
 
   function bindAllEvents() {
-    // 主分頁與頂部按鈕
+    // 頁內次分頁與底部 5 大主分頁
     document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.t)));
-    $('btnTopNew').addEventListener('click', () => switchTab('input'));
-    $('btnSelfTest').addEventListener('click', runSelfTestsModal);
+    document.querySelectorAll('.bnav-item').forEach(b => b.addEventListener('click', () => {
+      const nav = b.dataset.nav;
+      if (nav === 'chart') switchTab(state.lastChartSubTab || 'chart');
+      else if (nav === 'analysis') switchTab(state.lastAnalysisSubTab || 'ai');
+      else switchTab(nav);
+    }));
+
+    // 更多選單與宮位詳情 Bottom Sheet
+    const closeMore = () => $('moreSheet')?.classList.remove('show');
+    $('btnMoreMenu')?.addEventListener('click', () => $('moreSheet')?.classList.add('show'));
+    $('btnCloseMoreSheet')?.addEventListener('click', closeMore);
+    $('moreSheet')?.addEventListener('click', (e) => { if (e.target === $('moreSheet')) closeMore(); });
+    $('btnClosePalaceSheet')?.addEventListener('click', () => $('palaceSheet')?.classList.remove('show'));
+    $('palaceSheet')?.addEventListener('click', (e) => { if (e.target === $('palaceSheet')) $('palaceSheet').classList.remove('show'); });
+
+    document.querySelectorAll('#fontSizeSeg .font-seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyFontSize(btn.dataset.font);
+        showToast(`字體已切換為「${btn.textContent}」`);
+      });
+    });
+
+    $('btnClarityToggle')?.addEventListener('click', () => {
+      state.chartClarityMode = state.chartClarityMode === 'clean' ? 'full' : 'clean';
+      renderChartTab();
+      showToast(state.chartClarityMode === 'clean' ? '已切換為「清晰大字盤」（點宮位看雜曜）' : '已切換為「全星雜曜盤」');
+    });
+    $('btnToggleOvBar')?.addEventListener('click', () => {
+      state.ovBarExpanded = !state.ovBarExpanded;
+      renderChartTab();
+    });
+
+    $('btnTopNew').addEventListener('click', () => { closeMore(); switchTab('input'); });
+    $('btnSelfTest').addEventListener('click', () => { closeMore(); runSelfTestsModal(); });
     $('btnSelfTest2').addEventListener('click', runSelfTestsModal);
     $('btnCloseTestModal').addEventListener('click', () => $('testModal').classList.remove('show'));
 
     // JSON 匯出與匯入
     $('btnExportJson').addEventListener('click', () => {
+      closeMore();
       const all = Storage.readAll();
       if (!all.length) { showToast('目前沒有可匯出的記錄'); return; }
       const blob = new Blob([Storage.exportJSONString()], { type: 'application/json' });
@@ -8981,7 +9516,7 @@ create policy "Users can delete their own chart links"
       showToast(`已匯出 ${all.length} 筆紫微記錄`);
     });
 
-    $('btnImportJson').addEventListener('click', () => $('importFileInp').click());
+    $('btnImportJson').addEventListener('click', () => { closeMore(); $('importFileInp').click(); });
     $('importFileInp').addEventListener('change', (e) => {
       const f = e.target.files[0];
       if (!f) return;
@@ -9330,6 +9865,7 @@ create policy "Users can delete their own chart links"
   };
 
   // 啟動初始化（不預先填入示範命例，待使用者輸入、點「填入示範生辰」或從「記錄」載入）
+  try { applyFontSize(localStorage.getItem('xuanying_font_size') || 'md'); } catch (_) { applyFontSize('md'); }
   loadSynReadings();
   initFormControls();
   bindAllEvents();
