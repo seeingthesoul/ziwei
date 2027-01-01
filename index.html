@@ -1155,6 +1155,162 @@ body {
 }
 .syn-tag-box > div + div { margin-top: 4px; }
 
+/* ============ 流月・流日・流時細部運勢分析（流運分頁） ============ */
+.tr-ctrl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+.tr-summary-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #f5f8ff 0%, #f7faf8 100%);
+  border: 1px solid #d5e2f5;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.tr-score-ring {
+  min-width: 72px;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #dde3ee;
+}
+.tr-score-num { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.tr-score-lbl { font-size: 11px; font-weight: 700; margin-top: 2px; }
+.tr-layer-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.tr-layer-btn {
+  flex: 1;
+  min-width: 82px;
+  padding: 8px 6px;
+  border: 1px solid #d4d8e1;
+  border-radius: 8px;
+  background: #f5f6f9;
+  color: #3d4450;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.tr-layer-btn.active {
+  background: #1a6fd4;
+  color: #fff;
+  border-color: #1a6fd4;
+}
+.tr-sihua-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+.tr-sihua-chip {
+  padding: 6px 5px;
+  border-radius: 7px;
+  border: 1px solid #e2e5ec;
+  background: #fafbfd;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.tr-sihua-chip.t-lu { border-color: #b7e4c7; background: #f2fbf5; }
+.tr-sihua-chip.t-quan { border-color: #b6d4fe; background: #f2f7ff; }
+.tr-sihua-chip.t-ke { border-color: #d8c7f7; background: #f8f4ff; }
+.tr-sihua-chip.t-ji { border-color: #f5c2c7; background: #fff5f5; }
+.tr-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+.tr-event-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid #1a6fd4;
+  background: #f8f9fc;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #2c313a;
+}
+.tr-event-item.ev-good { border-left-color: #1b8a4e; background: #f4fbf6; }
+.tr-event-item.ev-warn { border-left-color: #d47a00; background: #fffaf0; }
+.tr-event-item.ev-alert { border-left-color: #c83e32; background: #fff4f3; }
+.tr-event-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+  color: #1f2329;
+}
+.tr-dodont-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.tr-do-box, .tr-dont-box {
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.tr-do-box { background: #f3fbf5; border: 1px solid #ccebd6; color: #195334; }
+.tr-dont-box { background: #fff6f2; border: 1px solid #f7d2c4; color: #7a2d18; }
+.tr-radar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.tr-radar-chip {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid #dfe3ec;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  font-size: 11.5px;
+  line-height: 1.4;
+  transition: border-color 0.12s, background 0.12s;
+}
+.tr-radar-chip:hover { border-color: #1a6fd4; background: #f5f8ff; }
+.tr-radar-chip.active { border-color: #e85325; background: #fff5f2; box-shadow: inset 0 0 0 1px #e85325; }
+.tr-hour-strip {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 4px 1px 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.tr-hour-cell {
+  flex: 0 0 auto;
+  min-width: 68px;
+  padding: 6px 5px;
+  border-radius: 8px;
+  border: 1px solid #dfe3ec;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.tr-hour-cell.active {
+  border-color: #1a6fd4;
+  background: #eef5ff;
+  box-shadow: inset 0 0 0 1px #1a6fd4;
+}
+.badge-warn { background: #fff3d6; color: #9c5700; }
+.badge-caution { background: #fde8e6; color: #a8281e; }
+
 /* 窄螢幕手機優化 (360px-440px) */
 @media (max-width: 440px) {
   .wrap { padding: 6px; }
@@ -1165,6 +1321,7 @@ body {
   .palace-cell { min-height: 132px; padding: 4px 4px 3px; }
   .strip-lbl { width: 28px; font-size: 9px; }
   .strip-item { min-width: 48px; }
+  .tr-sihua-row { grid-template-columns: repeat(2, 1fr); }
 }
 
 </style>
@@ -1191,6 +1348,7 @@ body {
   <nav class="tabs" aria-label="主功能分頁">
     <button type="button" class="tab active" data-t="input" id="tab-input">排盤</button>
     <button type="button" class="tab" data-t="chart" id="tab-chart">命盤</button>
+    <button type="button" class="tab" data-t="transit" id="tab-transit">流運</button>
     <button type="button" class="tab" data-t="synastry" id="tab-synastry">合盤</button>
     <button type="button" class="tab" data-t="ai" id="tab-ai">解盤</button>
     <button type="button" class="tab" data-t="notes" id="tab-notes">評論</button>
@@ -1503,6 +1661,11 @@ body {
         <div id="palaceDetailTip" class="tip-box"></div>
       </div>
       </div>
+    </section>
+
+    <!-- ============ 分頁 2.2：流月・流日・流時細部運勢分析 ============ -->
+    <section class="panel" id="p-transit">
+      <div id="transitContent"></div>
     </section>
 
     <!-- ============ 分頁 2.5：雙人合盤分析（宮位疊位 × 雙向命干飛化 × 自化忌交叉 × 歲運同步） ============ -->
@@ -4320,6 +4483,540 @@ body {
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 
+// === src/transit.js ===
+/* ============================================================================
+   玄應紫微｜流月・流日・流時細部運勢分析引擎 (src/transit.js)
+   - 嚴格依據真實疊盤（大限／流年／流月／流日／流時宮位、主星、輔煞星、各層四化、自化忌）
+   - 提供流月、流日、流時「可能發生的具體事件」與「注意事項（宜／忌）」
+   - 自動掃描當月重點順風日／留意日，以及當日全天 13 時辰節奏
+   - 去宿命化現代語言，嚴禁恐嚇詞彙
+   ============================================================================ */
+(function (root) {
+  'use strict';
+
+  const PALACE_EVENT_MAP = {
+    '命宮': {
+      domain: '個人狀態與主導權',
+      lu: '個人自信與能見度提升，適合主動表態、爭取主導權或開啟新計畫',
+      quan: '執行力與掌控欲增強，容易承接關鍵任務或拍板重要決定',
+      ke: '形象加分、思路清晰，容易獲得他人認可或專業口碑',
+      ji: '內心容易自我施壓、糾結細節，或對現狀產生煩躁感，決策宜放慢半拍',
+      overlap: '焦點回到自身狀態、外在表現與核心節奏調整'
+    },
+    '兄弟': {
+      domain: '同儕協作、手足與現金流',
+      lu: '團隊夥伴、朋友或手足互動順暢，有協作資源或短期資金周轉順心之象',
+      quan: '與平輩或同部門協作節奏緊湊，需留意分工主導權協調',
+      ke: '適合與同業交流取經、透過朋友引薦獲得實用資訊',
+      ji: '容易因溝通語氣、利益分配或臨時借貸與熟人／同事產生摩擦，財務往來宜留書面紀錄',
+      overlap: '重點落在平輩互動、團隊默契與日常現金流管理'
+    },
+    '夫妻': {
+      domain: '親密關係、伴侶與深度合作',
+      lu: '伴侶或核心合夥人之間氣氛融洽，適合深度對話、約會或敲定合作共識',
+      quan: '關係中雙方意見較強，容易為生活安排或合作條款拉鋸',
+      ke: '彼此能理性溝通、互相體諒，適合修補誤會或討論共同規劃',
+      ji: '情感或合作互動較敏感，容易因期待落差、已讀不回或舊事重提引發冷戰，避免在情緒高點翻舊帳',
+      overlap: '焦點放在親密關係互動、伴侶感受或一對一合作契約'
+    },
+    '子女': {
+      domain: '創意產出、副業投資與下屬／子女',
+      lu: '靈感活躍、娛樂社交愉快，或副業／下屬／晚輩帶來好消息',
+      quan: '在創意專案、帶團隊或教養議題上投入較多心力，講求效率與規矩',
+      ke: '適合展示作品、安排學習體驗，與晚輩／下屬溝通順暢',
+      ji: '投資標的波動較大、專案細節易出小狀況，或因晚輩／寵物／聚會行程打亂原訂計畫，忌衝動加碼',
+      overlap: '重點落在創意表現、下屬協調、親子互動或風險性投資'
+    },
+    '財帛': {
+      domain: '現金流、收入與消費決策',
+      lu: '正財或額外進帳機會浮現，談價、報價、收款或理財配置較順手',
+      quan: '對財務目標有企圖心，適合檢視定價策略與主動開源，但支出也較果斷',
+      ke: '適合做預算規劃、報稅記帳、研究穩健型財務方案',
+      ji: '容易有預期外開銷、帳款延遲、報價誤差或衝動購物，大額轉帳與簽約務必二次核對',
+      overlap: '焦點集中在金錢進出、報價談判與消費節制'
+    },
+    '疾厄': {
+      domain: '身心狀態、睡眠與工作環境',
+      lu: '體力恢復較佳、情緒舒緩，適合安排運動、體檢或優化辦公環境',
+      quan: '工作強度偏高、容易硬撐趕工，需主動安排短暫伸展與補水',
+      ke: '適合透過作息調整、飲食清淡或專業諮詢來改善長期疲勞',
+      ji: '睡眠品質、腸胃或肩頸疲勞訊號容易放大，切忌熬夜硬扛或帶情緒操作高專注事務',
+      overlap: '重點落在身體續航力、情緒減壓與工作環境細節'
+    },
+    '遷移': {
+      domain: '外出交通、異地拓展與外在際遇',
+      lu: '外出洽公、差旅、拜訪客戶或跨界曝光容易遇到貴人與順暢機緣',
+      quan: '外務行程滿檔、奔波感較強，適合主動出擊拓展外部版圖',
+      ke: '外在人緣與公關形象佳，適合演講、面試、社群發文或參加聚會',
+      ji: '外出行程易遇交通延誤、臨時改期、忘帶物品或外部突發插曲，出門建議提早 15 分鐘並備好 Plan B',
+      overlap: '焦點在移動外出、外部市場機會與公眾場合互動'
+    },
+    '僕役': {
+      domain: '人脈社群、客戶與外包協作',
+      lu: '客戶回應熱絡、社群互動佳，容易透過人脈牽線帶來合作或訂單',
+      quan: '群體專案中容易面臨多方意見角力，需明確界定窗口與交付標準',
+      ke: '適合經營社群口碑、參與讀書會或專業人脈交流',
+      ji: '容易遇見客戶臨時改需求、外包進度落後或群組訊息誤解，重要承諾務必文字確認',
+      overlap: '重點落在客戶關係、跨團隊協作與人際邊界'
+    },
+    '官祿': {
+      domain: '事業推進、任務執行與職涯定位',
+      lu: '工作推進順暢、成果容易被看見，適合提案、彙報或推動核心專案',
+      quan: '職場承擔重責、節奏加快，適合攻堅難題與展現領導決斷力',
+      ke: '專業能力受肯定，適合準備簡報、考證、進修或優化工作流程',
+      ji: '工作容易卡關、臨時插單、文件版本出錯或對進度焦慮，建議先處理最高優先事項並做好備份',
+      overlap: '焦點集中在工作進度、職場表現與關鍵任務交付'
+    },
+    '田宅': {
+      domain: '居家空間、家人事務與資產配置',
+      lu: '居家氛圍舒適，適合整理環境、採購實用家居或評估長期資產配置',
+      quan: '家中事務或空間整頓需花心力主導，亦可能討論置產／租賃條件',
+      ke: '適合改善居家動線、處理家務規劃或與家人平和商議事項',
+      ji: '留意家電／管線小故障、居家雜務干擾專注，或與家人因生活習慣起小摩擦，宜多一份耐心',
+      overlap: '重點落在家庭瑣事、居住環境與長期資產庫存'
+    },
+    '福德': {
+      domain: '內在情緒、精神享受與決策心態',
+      lu: '心情放鬆、容易找到讓自己愉悅的興趣或靈感，適合適度犒賞自己',
+      quan: '思考密集、內心對未來規劃很有想法，容易一邊休息一邊想工作',
+      ke: '適合閱讀、靜心、寫筆記或與懂你的人深聊，思緒格外透徹',
+      ji: '思慮過載、容易鑽牛角尖或莫名煩悶，此時做的決定容易偏悲觀或衝動消費，宜先抽離休息再定奪',
+      overlap: '焦點在內在情緒品質、心理能量與價值觀校準'
+    },
+    '父母': {
+      domain: '主管長輩、合約文書與制度規範',
+      lu: '主管、長輩或審批窗口態度友善，合約、簽核與行政流程較順利',
+      quan: '面臨上級高標準檢視或正式規範要求，適合用數據與條理回應',
+      ke: '容易得到前輩指點、導師提攜，或文書企劃／考試表現亮眼',
+      ji: '公文、合約條款、帳單憑證或與主管／長輩溝通容易出現認知落差，簽署文件務必逐字確認',
+      overlap: '重點落在上級互動、長輩關懷與正式文書合約'
+    }
+  };
+
+  const STAR_FLAVOR = {
+    '紫微': '核心決策與主導意識增強',
+    '天機': '思緒跳躍、變動與行程調整頻繁',
+    '太陽': '公開曝光、付出照顧與對外溝通增多',
+    '武曲': '務實談錢、執行效率與原則性互動',
+    '天同': '偏向追求舒適節奏、人情協調與微調緩衝',
+    '廉貞': '規則邊界、人際細節與精準談判成為焦點',
+    '天府': '偏向穩健守成、資源盤點與庫存管理',
+    '太陰': '感受敏銳、適合幕後規劃、財務細算與居家安排',
+    '貪狼': '社交應酬、多元機會與新鮮點子湧現',
+    '巨門': '溝通表達、質疑核對與細節攻防特別明顯',
+    '天相': '協調折衝、合約審視與協助他人處理事務',
+    '天梁': '長輩／顧問視角、解決舊問題與風險把關',
+    '七殺': '節奏果斷加速、容易出現突破或臨時轉向',
+    '破軍': '先破後立、容易想大刀闊斧改動原本安排'
+  };
+
+  const SHA_CAUTIONS = {
+    '擎羊': '言行節奏偏急，留意口氣過直或操作工具／移動時的小碰撞',
+    '陀羅': '進度容易反覆拖延或卡在細節，宜設下明確停損時間點',
+    '火星': '突發狀況或一時火氣容易點燃，遇到插曲先深呼吸 10 秒再回應',
+    '鈴星': '內心容易悶著反覆琢磨，有疑問建議直接攤開核對而非猜測',
+    '地空': '想法天馬行空但落實度易打折，重要安排記得寫成檢查清單',
+    '地劫': '容易出現時間或預算的意外流失，行程與支出多留 20% 緩衝'
+  };
+
+  const LUCKY_BOOSTS = {
+    '左輔': '團隊協力支援到位',
+    '右弼': '人際潤滑與彈性補位佳',
+    '文昌': '文書企劃與條理表達流暢',
+    '文曲': '口才應對與創意靈感加分',
+    '天魁': '容易遇到明面貴人或主管點頭',
+    '天鉞': '容易得到間接引薦或暗中協助',
+    '祿存': '實質資源與穩健收益護航',
+    '天馬': '移動變動帶來新機會，適合主動走動拓展'
+  };
+
+  const SHA_LIST = ['擎羊', '陀羅', '火星', '鈴星', '地空', '地劫'];
+  const LUCKY_LIST = ['左輔', '右弼', '文昌', '文曲', '天魁', '天鉞', '祿存', '天馬'];
+
+  function getLevelMeta(score) {
+    if (score >= 76) return { level: '順風推進', badgeClass: 'badge-yes', color: '#1b8a4e', icon: '🟢' };
+    if (score >= 60) return { level: '穩健深耕', badgeClass: 'badge-blue', color: '#1a6fd4', icon: '🔵' };
+    if (score >= 48) return { level: '雙面張力', badgeClass: 'badge-warn', color: '#c87010', icon: '🟡' };
+    return { level: '審慎減速', badgeClass: 'badge-caution', color: '#c83e32', icon: '🟠' };
+  }
+
+  function locateStarPalace(astrolabe, starName) {
+    const b = astrolabe.starBranchMap[starName];
+    if (b === undefined) return null;
+    return astrolabe.palaces[b] || null;
+  }
+
+  function analyzeLayer(astrolabe, overlay, layerType) {
+    const info = layerType === 'month' ? overlay.liuyueInfo
+      : (layerType === 'day' ? overlay.liuriInfo : overlay.liushiInfo);
+    if (!info) return null;
+
+    const layerLabel = layerType === 'month' ? '流月' : (layerType === 'day' ? '流日' : '流時');
+    const mingPalace = astrolabe.palaces[info.mingBranch];
+    const oppPalace = astrolabe.palaces[(info.mingBranch + 6) % 12];
+    const pMeta = PALACE_EVENT_MAP[mingPalace.name] || PALACE_EVENT_MAP['命宮'];
+
+    const mingMajors = mingPalace.majorStars.map(s => s.name);
+    const oppMajors = oppPalace.majorStars.map(s => s.name);
+    const effectiveMajors = mingMajors.length ? mingMajors : oppMajors;
+    const isEmptyMing = mingMajors.length === 0;
+
+    const allPalaceStars = [
+      ...(mingPalace.majorStars || []).map(s => s.name),
+      ...(mingPalace.auxStars || []).map(s => s.name),
+      ...(mingPalace.minorStars || mingPalace.miscStars || []).map(s => s.name)
+    ];
+    const shaHits = allPalaceStars.filter(n => SHA_LIST.includes(n));
+    const luckyHits = allPalaceStars.filter(n => LUCKY_LIST.includes(n));
+
+    // 解析本層四化落宮與疊忌／疊祿偵測
+    const sihua = info.sihua || {};
+    const sihuaDetails = {};
+    const doubleJiAlerts = [];
+    const doubleLuBoosts = [];
+
+    for (const t of ['祿', '權', '科', '忌']) {
+      const star = sihua[t];
+      const pal = locateStarPalace(astrolabe, star);
+      const palName = pal ? pal.name : '—';
+      const palBranch = pal ? pal.branch : '';
+      const ovCell = pal ? overlay.byBranch[pal.branchIdx] : null;
+      const evMap = PALACE_EVENT_MAP[palName] || PALACE_EVENT_MAP['命宮'];
+      const key = t === '祿' ? 'lu' : (t === '權' ? 'quan' : (t === '科' ? 'ke' : 'ji'));
+
+      sihuaDetails[t] = {
+        type: t,
+        star: star || '—',
+        palaceName: palName,
+        branch: palBranch,
+        branchIdx: pal ? pal.branchIdx : -1,
+        meaning: evMap[key] || ''
+      };
+
+      if (t === '忌' && pal) {
+        // 檢查是否疊加生年忌／自化忌／大限忌／流年忌／上一層忌
+        const hasBirthJi = pal.majorStars.concat(pal.auxStars).some(s => s.birthHua === '忌');
+        const hasSelfJi = Array.isArray(pal.selfHua) && pal.selfHua.some(sh => sh.type === '忌');
+        const hasDxJi = ovCell && Object.values(ovCell.daxianHua || {}).includes('忌');
+        const hasLnJi = ovCell && Object.values(ovCell.liunianHua || {}).includes('忌');
+        const hasLyJi = layerType !== 'month' && ovCell && Object.values(ovCell.liuyueHua || {}).includes('忌');
+        const hasLrJi = layerType === 'hour' && ovCell && Object.values(ovCell.liuriHua || {}).includes('忌');
+        const stacks = [];
+        if (hasBirthJi) stacks.push('生年忌');
+        if (hasSelfJi) stacks.push('宮位自化忌');
+        if (hasDxJi) stacks.push('大限忌');
+        if (hasLnJi) stacks.push('流年忌');
+        if (hasLyJi) stacks.push('流月忌');
+        if (hasLrJi) stacks.push('流日忌');
+        if (stacks.length) {
+          doubleJiAlerts.push(`${layerLabel}化忌（${star}）飛入「${palName}」，與【${stacks.join('＋')}】形成疊忌張力，此宮對應的「${evMap.domain}」務必保守處理、留足緩衝。`);
+        }
+      }
+
+      if (t === '祿' && pal) {
+        const hasBirthLu = pal.majorStars.concat(pal.auxStars).some(s => s.birthHua === '祿');
+        const hasDxLu = ovCell && Object.values(ovCell.daxianHua || {}).includes('祿');
+        const hasLnLu = ovCell && Object.values(ovCell.liunianHua || {}).includes('祿');
+        const stacks = [];
+        if (hasBirthLu) stacks.push('生年祿');
+        if (hasDxLu) stacks.push('大限祿');
+        if (hasLnLu) stacks.push('流年祿');
+        if (stacks.length) {
+          doubleLuBoosts.push(`${layerLabel}化祿（${star}）飛入「${palName}」，與【${stacks.join('＋')}】疊祿共振，極有利推動「${evMap.domain}」。`);
+        }
+      }
+    }
+
+    // 計算本層能量節奏分數 (35-95)
+    let score = 68;
+    score += luckyHits.length * 5;
+    score -= shaHits.length * 6;
+    if (doubleLuBoosts.length) score += 10;
+    if (doubleJiAlerts.length) score -= 14;
+    if (sihuaDetails['忌'].branchIdx === info.mingBranch) score -= 9;
+    if (sihuaDetails['忌'].branchIdx === (info.mingBranch + 6) % 12) score -= 7;
+    if (sihuaDetails['祿'].branchIdx === info.mingBranch) score += 9;
+    if (sihuaDetails['科'].branchIdx === info.mingBranch) score += 5;
+    // 本命命宮自化忌被流運命宮踩中
+    const mingHasSelfJi = Array.isArray(mingPalace.selfHua) && mingPalace.selfHua.some(sh => sh.type === '忌');
+    if (mingHasSelfJi) score -= 6;
+    score = Math.max(35, Math.min(95, Math.round(score)));
+    const levelMeta = getLevelMeta(score);
+
+    // 組合「可能發生的具體事件」清單
+    const events = [];
+    const starFlavors = effectiveMajors.map(n => STAR_FLAVOR[n]).filter(Boolean);
+    events.push({
+      tag: `核心焦點・${mingPalace.name}`,
+      type: 'focus',
+      text: `${layerLabel}命宮疊入本命「${mingPalace.name}」（${isEmptyMing ? `借對宮${oppPalace.name}主星：` : '主星：'}${effectiveMajors.join('、') || '無主星'}），${pMeta.overlap}${starFlavors.length ? `；星曜氣場呈現「${starFlavors.join('；')}」` : ''}。`
+    });
+    if (sihuaDetails['祿'].palaceName !== '—') {
+      events.push({
+        tag: `順風機會・化祿入${sihuaDetails['祿'].palaceName}`,
+        type: 'good',
+        text: `${sihuaDetails['祿'].star}化祿落「${sihuaDetails['祿'].palaceName}」：${sihuaDetails['祿'].meaning}。`
+      });
+    }
+    if (sihuaDetails['權'].palaceName !== '—') {
+      events.push({
+        tag: `行動推進・化權入${sihuaDetails['權'].palaceName}`,
+        type: 'action',
+        text: `${sihuaDetails['權'].star}化權落「${sihuaDetails['權'].palaceName}」：${sihuaDetails['權'].meaning}。`
+      });
+    }
+    if (sihuaDetails['忌'].palaceName !== '—') {
+      events.push({
+        tag: `重點留意・化忌入${sihuaDetails['忌'].palaceName}`,
+        type: 'warn',
+        text: `${sihuaDetails['忌'].star}化忌落「${sihuaDetails['忌'].palaceName}」：${sihuaDetails['忌'].meaning}。`
+      });
+    }
+    if (doubleLuBoosts.length) {
+      events.push({ tag: '疊祿加乘', type: 'good', text: doubleLuBoosts[0] });
+    }
+    if (doubleJiAlerts.length) {
+      events.push({ tag: '疊忌高張力預警', type: 'alert', text: doubleJiAlerts[0] });
+    }
+
+    // 組合「注意事項（宜／忌）」
+    const dos = [];
+    const donts = [];
+    if (sihuaDetails['祿'].palaceName !== '—') {
+      dos.push(`善用「${sihuaDetails['祿'].palaceName}」順風：優先安排與${(PALACE_EVENT_MAP[sihuaDetails['祿'].palaceName] || pMeta).domain}相關的溝通、推進或收尾。`);
+    }
+    if (sihuaDetails['科'].palaceName !== '—') {
+      dos.push(`發揮「${sihuaDetails['科'].palaceName}」化科優勢：${sihuaDetails['科'].meaning}。`);
+    }
+    if (luckyHits.length) {
+      dos.push(`吉星護航（${luckyHits.slice(0, 3).join('、')}）：${LUCKY_BOOSTS[luckyHits[0]] || '善用外援與協作'}。`);
+    }
+
+    if (sihuaDetails['忌'].palaceName !== '—') {
+      donts.push(`對「${sihuaDetails['忌'].palaceName}」保持雙重核對：凡涉及${(PALACE_EVENT_MAP[sihuaDetails['忌'].palaceName] || pMeta).domain}，避免草率拍板或情緒化回覆。`);
+    }
+    if (shaHits.length) {
+      shaHits.slice(0, 2).forEach(sh => {
+        if (SHA_CAUTIONS[sh]) donts.push(`${sh}同宮提醒：${SHA_CAUTIONS[sh]}。`);
+      });
+    }
+    if (mingHasSelfJi) {
+      donts.push(`本宮帶有「自化忌」特質：避免過度自我否定或臨時推翻原本已談妥的節奏。`);
+    }
+    if (!donts.length) {
+      donts.push('目前阻力星少，僅須避免過度樂觀而忽略基本時間與預算邊界。');
+    }
+
+    const titleLabel = layerType === 'month'
+      ? `農曆${info.monthName}（${info.ganzhi}）`
+      : (layerType === 'day'
+        ? `農曆${info.dayName}${info.solarLabel ? `・西曆${info.solarLabel}` : ''}（${info.ganzhi}日）`
+        : `${info.name} ${info.range}（${info.ganzhi}時）`);
+
+    return {
+      layerType,
+      layerLabel,
+      titleLabel,
+      ganzhi: info.ganzhi,
+      mingBranch: info.mingBranch,
+      mingBranchName: mingPalace.branch,
+      mingPalaceName: mingPalace.name,
+      majorStars: effectiveMajors,
+      isEmptyMing,
+      shaHits,
+      luckyHits,
+      sihuaDetails,
+      doubleJiAlerts,
+      doubleLuBoosts,
+      score,
+      ...levelMeta,
+      events,
+      dos,
+      donts
+    };
+  }
+
+  function computeFullTransitReport(astrolabe, params = {}) {
+    const Engine = root.ZiweiEngine;
+    if (!Engine || !astrolabe) return null;
+
+    const fullOverlay = Engine.computeOverlay(astrolabe, {
+      enableDaxian: true,
+      daxianIndex: params.daxianIndex ?? 0,
+      enableLiunian: true,
+      liunianYear: params.liunianYear || new Date().getFullYear(),
+      enableXiaoxian: false,
+      enableLiuyue: true,
+      liuyueMonth: params.liuyueMonth || 1,
+      enableLiuri: true,
+      liuriDay: params.liuriDay || 1,
+      enableLiushi: true,
+      liushiIdx: params.liushiIdx ?? 0
+    });
+
+    const monthAnalysis = analyzeLayer(astrolabe, fullOverlay, 'month');
+    const dayAnalysis = analyzeLayer(astrolabe, fullOverlay, 'day');
+    const hourAnalysis = analyzeLayer(astrolabe, fullOverlay, 'hour');
+
+    // 掃描當月全部流日，找出重點順風日與留意日
+    const allDays = (fullOverlay.flowDaysList || []).map(d => {
+      const ovDay = Engine.computeOverlay(astrolabe, {
+        enableDaxian: true,
+        daxianIndex: params.daxianIndex ?? 0,
+        enableLiunian: true,
+        liunianYear: params.liunianYear || new Date().getFullYear(),
+        enableXiaoxian: false,
+        enableLiuyue: true,
+        liuyueMonth: params.liuyueMonth || 1,
+        enableLiuri: true,
+        liuriDay: d.day,
+        enableLiushi: false,
+        liushiIdx: 0
+      });
+      const rep = analyzeLayer(astrolabe, ovDay, 'day');
+      return {
+        day: d.day,
+        dayName: d.dayName,
+        solarLabel: d.solarLabel,
+        solar: d.solar,
+        ganzhi: d.ganzhi,
+        palaceName: rep.mingPalaceName,
+        score: rep.score,
+        level: rep.level,
+        icon: rep.icon,
+        color: rep.color,
+        luPalace: rep.sihuaDetails['祿'].palaceName,
+        jiPalace: rep.sihuaDetails['忌'].palaceName,
+        hasDoubleJi: rep.doubleJiAlerts.length > 0,
+        hasDoubleLu: rep.doubleLuBoosts.length > 0
+      };
+    });
+
+    const sortedDesc = [...allDays].sort((a, b) => b.score - a.score || a.day - b.day);
+    const sortedAsc = [...allDays].sort((a, b) => a.score - b.score || a.day - b.day);
+    const topFavorable = sortedDesc.slice(0, 4);
+    const topCaution = sortedAsc.slice(0, 4);
+
+    // 掃描當日全部 13 時辰節奏
+    const dayHours = (fullOverlay.flowHoursList || []).map((h, idx) => {
+      const ovHour = Engine.computeOverlay(astrolabe, {
+        enableDaxian: true,
+        daxianIndex: params.daxianIndex ?? 0,
+        enableLiunian: true,
+        liunianYear: params.liunianYear || new Date().getFullYear(),
+        enableXiaoxian: false,
+        enableLiuyue: true,
+        liuyueMonth: params.liuyueMonth || 1,
+        enableLiuri: true,
+        liuriDay: params.liuriDay || 1,
+        enableLiushi: true,
+        liushiIdx: idx
+      });
+      const rep = analyzeLayer(astrolabe, ovHour, 'hour');
+      return {
+        idx,
+        name: h.name,
+        range: h.range,
+        ganzhi: h.ganzhi,
+        palaceName: rep.mingPalaceName,
+        score: rep.score,
+        level: rep.level,
+        icon: rep.icon,
+        color: rep.color,
+        luPalace: rep.sihuaDetails['祿'].palaceName,
+        jiPalace: rep.sihuaDetails['忌'].palaceName
+      };
+    });
+
+    const overallScore = Math.round(
+      (monthAnalysis.score * 0.4) + (dayAnalysis.score * 0.4) + (hourAnalysis.score * 0.2)
+    );
+    const overallMeta = getLevelMeta(overallScore);
+
+    return {
+      overlay: fullOverlay,
+      params,
+      overallScore,
+      overallMeta,
+      monthAnalysis,
+      dayAnalysis,
+      hourAnalysis,
+      monthHighlights: { allDays, topFavorable, topCaution },
+      dayHours
+    };
+  }
+
+  function formatTransitText(astrolabe, report, recordName = '') {
+    if (!astrolabe || !report) return '';
+    const lines = [];
+    lines.push(`【玄應紫微｜流月・流日・流時細部運勢報告】`);
+    if (recordName) lines.push(`命主：${recordName}`);
+    lines.push(`派別：${astrolabe.school.name}｜五行局：${astrolabe.bureau.name}｜綜合節奏指數：${report.overallScore}/100（${report.overallMeta.level}）`);
+    lines.push(`流年：${report.overlay.liunianInfo?.year}年（${report.overlay.liunianInfo?.ganzhi}）`);
+    lines.push('');
+
+    for (const layer of [report.monthAnalysis, report.dayAnalysis, report.hourAnalysis]) {
+      if (!layer) continue;
+      lines.push(`━━ ${layer.layerLabel}：${layer.titleLabel}｜${layer.score}分（${layer.level}） ━━`);
+      lines.push(`疊宮：本命${layer.mingPalaceName}（${layer.mingBranchName}宮｜主星：${layer.majorStars.join('、') || '借對宮'}）`);
+      lines.push(`四化：祿-${layer.sihuaDetails['祿'].star}(${layer.sihuaDetails['祿'].palaceName})｜權-${layer.sihuaDetails['權'].star}(${layer.sihuaDetails['權'].palaceName})｜科-${layer.sihuaDetails['科'].star}(${layer.sihuaDetails['科'].palaceName})｜忌-${layer.sihuaDetails['忌'].star}(${layer.sihuaDetails['忌'].palaceName})`);
+      lines.push('可能發生的事件：');
+      layer.events.forEach(e => lines.push(`  • [${e.tag}] ${e.text}`));
+      lines.push('宜：');
+      layer.dos.forEach(d => lines.push(`  ✓ ${d}`));
+      lines.push('忌／注意事項：');
+      layer.donts.forEach(d => lines.push(`  ⚠ ${d}`));
+      lines.push('');
+    }
+
+    lines.push('━━ 本月重點順風日 ━━');
+    report.monthHighlights.topFavorable.forEach(d => {
+      lines.push(`  🟢 農曆${d.dayName}（西曆${d.solarLabel}・${d.ganzhi}）${d.score}分｜疊${d.palaceName}，化祿入${d.luPalace}`);
+    });
+    lines.push('━━ 本月重點留意日 ━━');
+    report.monthHighlights.topCaution.forEach(d => {
+      lines.push(`  🟠 農曆${d.dayName}（西曆${d.solarLabel}・${d.ganzhi}）${d.score}分｜疊${d.palaceName}，化忌入${d.jiPalace}${d.hasDoubleJi ? '（疊忌）' : ''}`);
+    });
+
+    return lines.join('\n');
+  }
+
+  function buildGeminiTransitPayload(astrolabe, report, recordName = '') {
+    const summaryText = formatTransitText(astrolabe, report, recordName);
+    return {
+      systemInstruction: {
+        parts: [{
+          text: [
+            '你是「玄應紫微」的現代人生戰略顧問，精通紫微斗數三合、飛星、中州與欽天門四派。',
+            '請嚴格依據提供的流月、流日、流時實際疊宮、星曜與四化數據，進行去宿命化、具體可執行的現代生活／職場／財務／關係與作息分析。',
+            '嚴禁使用「血光之災」「孤寡」「短命」「破家」「剋夫」「剋妻」等恐嚇詞彙；請使用冷靜、客觀、實務的提醒語言，輸出繁體中文 Markdown。'
+          ].join('\n')
+        }]
+      },
+      contents: [{
+        role: 'user',
+        parts: [{
+          text: `以下是系統精確算出的流月・流日・流時疊盤資料，請依此為命主撰寫「流月戰略重點 → 流日具體事件與應對 → 流時當下行動建議 → 整體宜忌總結」的深度分析：\n\n${summaryText}`
+        }]
+      }],
+      generationConfig: { temperature: 0.65, maxOutputTokens: 2048 }
+    };
+  }
+
+  const api = {
+    analyzeLayer,
+    computeFullTransitReport,
+    formatTransitText,
+    buildGeminiTransitPayload
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+  root.ZiweiTransit = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+
 // === src/storage.js ===
 // 紫微斗數記錄管理模組（自動儲存快照、免重算載入、西農曆並列、三欄評論與追加式驗證記錄、JSON 備份匯出入）
 (function (root) {
@@ -5986,6 +6683,7 @@ create policy "Users can delete their own chart links"
   const Engine = window.ZiweiEngine;
   const Interpreter = window.ZiweiInterpreter;
   const Synastry = window.ZiweiSynastry;
+  const Transit = window.ZiweiTransit;
   const Storage = window.ZiweiStorage;
   const Cloud = window.ZiweiCloud;
 
@@ -6046,6 +6744,8 @@ create policy "Users can delete their own chart links"
     synRelType: 'partner',
     synYear: initialNow.y,
     synReadings: {},
+    transitFocusLayer: 'all', // 'all' | 'month' | 'day' | 'hour'
+    transitAiText: '',
     currentRecordId: null,
     currentAstrolabe: null,
     currentInterpretation: null,
@@ -6109,6 +6809,7 @@ create policy "Users can delete their own chart links"
     state.activeTab = tab;
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.t === tab));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `p-${tab}`));
+    if (tab === 'transit') renderTransitTab();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -7913,8 +8614,347 @@ create policy "Users can delete their own chart links"
     }
   }
 
+  // =========================================================================
+  // 7.5 流月・流日・流時細部運勢分析分頁（流運）
+  // =========================================================================
+  function renderTransitLayerCard(layer) {
+    if (!layer) return '';
+    const sihuaTypes = [
+      { key: '祿', cls: 't-lu', label: '化祿' },
+      { key: '權', cls: 't-quan', label: '化權' },
+      { key: '科', cls: 't-ke', label: '化科' },
+      { key: '忌', cls: 't-ji', label: '化忌' }
+    ];
+    const sihuaHtml = sihuaTypes.map(s => {
+      const d = layer.sihuaDetails[s.key] || {};
+      return `
+        <div class="tr-sihua-chip ${s.cls}">
+          <div style="font-weight:700;">${s.label}・${escapeHtml(d.star || '—')}</div>
+          <div style="font-size:11px;color:#555b66;">落${escapeHtml(d.palaceName || '—')}</div>
+        </div>
+      `;
+    }).join('');
+
+    const eventsHtml = layer.events.map(ev => {
+      const cls = ev.type === 'good' ? 'ev-good' : (ev.type === 'warn' ? 'ev-warn' : (ev.type === 'alert' ? 'ev-alert' : ''));
+      return `<div class="tr-event-item ${cls}"><span class="tr-event-tag">【${escapeHtml(ev.tag)}】</span>${escapeHtml(ev.text)}</div>`;
+    }).join('');
+
+    const dosHtml = layer.dos.map(d => `<div>✓ ${escapeHtml(d)}</div>`).join('');
+    const dontsHtml = layer.donts.map(d => `<div>⚠ ${escapeHtml(d)}</div>`).join('');
+
+    return `
+      <div class="card">
+        <div class="sec-title">
+          <span>${layer.icon} ${layer.layerLabel}深度解析｜${escapeHtml(layer.titleLabel)}</span>
+          <span class="badge ${layer.badgeClass}">${layer.score} 分・${layer.level}</span>
+        </div>
+        <div style="font-size:12px;color:#555b66;margin-bottom:6px;line-height:1.55;">
+          <strong>疊宮位置：</strong>本命「${escapeHtml(layer.mingPalaceName)}」（${escapeHtml(layer.mingBranchName)}宮）｜
+          <strong>${layer.isEmptyMing ? '借對宮主星' : '主星'}：</strong>${escapeHtml(layer.majorStars.join('、') || '無主星')}
+          ${layer.luckyHits.length ? `｜<span style="color:#1b8a4e;">吉星：${escapeHtml(layer.luckyHits.join('、'))}</span>` : ''}
+          ${layer.shaHits.length ? `｜<span style="color:#c83e32;">張力星：${escapeHtml(layer.shaHits.join('、'))}</span>` : ''}
+        </div>
+        <div class="tr-sihua-row">${sihuaHtml}</div>
+        <div style="font-size:12px;font-weight:700;color:#2c313a;margin-top:8px;">📌 可能發生的具體事件與情境</div>
+        <div class="tr-event-list">${eventsHtml}</div>
+        <div class="tr-dodont-grid">
+          <div class="tr-do-box">
+            <div style="font-weight:700;margin-bottom:4px;">✅ 宜把握（順勢行動）</div>
+            ${dosHtml}
+          </div>
+          <div class="tr-dont-box">
+            <div style="font-weight:700;margin-bottom:4px;">⚠️ 注意事項與避雷</div>
+            ${dontsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTransitTab() {
+    const wrap = $('transitContent');
+    if (!wrap || !Transit) return;
+    const ast = state.currentAstrolabe;
+    if (!ast) {
+      wrap.innerHTML = `<div class="card" style="text-align:center;color:#7a818f;padding:30px 12px;">尚未載入命盤，請先至「排盤」輸入生辰或由「記錄」載入後，即可檢視流月・流日・流時詳細分析。</div>`;
+      return;
+    }
+
+    const report = Transit.computeFullTransitReport(ast, {
+      daxianIndex: state.overlay.daxianIndex,
+      liunianYear: state.overlay.liunianYear,
+      liuyueMonth: state.overlay.liuyueMonth,
+      liuriDay: state.overlay.liuriDay,
+      liushiIdx: state.overlay.liushiIdx
+    });
+    if (!report) return;
+
+    const curRec = state.currentRecordId ? Storage.getRecordById(state.currentRecordId) : null;
+    const recName = curRec ? curRec.name : '';
+    const curSol = report.overlay.liuriInfo?.solar;
+    const dateVal = curSol
+      ? `${curSol.year}-${String(curSol.month).padStart(2, '0')}-${String(curSol.day).padStart(2, '0')}`
+      : '';
+
+    const yearOpts = [];
+    const curY = state.overlay.liunianYear || initialNow.y;
+    for (let y = Math.max(1900, curY - 10); y <= Math.min(2100, curY + 10); y++) {
+      yearOpts.push(`<option value="${y}" ${y === curY ? 'selected' : ''}>${y}年（${Lunar.getYearGanzhi(y).ganzhi}）</option>`);
+    }
+    const monthOpts = (report.overlay.flowMonthsList || []).map(m =>
+      `<option value="${m.month}" ${m.month === state.overlay.liuyueMonth ? 'selected' : ''}>農曆${m.monthName}（${m.ganzhi}）</option>`
+    ).join('');
+    const dayOpts = (report.overlay.flowDaysList || []).map(d =>
+      `<option value="${d.day}" ${d.day === state.overlay.liuriDay ? 'selected' : ''}>${d.dayName}${d.solarLabel ? ` (${d.solarLabel})` : ''} ${d.ganzhi}</option>`
+    ).join('');
+    const hourOpts = (report.overlay.flowHoursList || []).map((h, idx) =>
+      `<option value="${idx}" ${idx === state.overlay.liushiIdx ? 'selected' : ''}>${h.name} ${h.range} (${h.ganzhi})</option>`
+    ).join('');
+
+    const favHtml = report.monthHighlights.topFavorable.map(d => `
+      <button type="button" class="tr-radar-chip${d.day === state.overlay.liuriDay ? ' active' : ''}" data-tr-day="${d.day}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>🟢 ${escapeHtml(d.dayName)} (${escapeHtml(d.solarLabel)})</strong>
+          <span style="color:#1b8a4e;font-weight:700;">${d.score}分</span>
+        </div>
+        <div style="color:#555b66;font-size:11px;margin-top:2px;">${escapeHtml(d.ganzhi)}｜疊${escapeHtml(d.palaceName)}・祿入${escapeHtml(d.luPalace)}</div>
+      </button>
+    `).join('');
+
+    const cautHtml = report.monthHighlights.topCaution.map(d => `
+      <button type="button" class="tr-radar-chip${d.day === state.overlay.liuriDay ? ' active' : ''}" data-tr-day="${d.day}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>🟠 ${escapeHtml(d.dayName)} (${escapeHtml(d.solarLabel)})</strong>
+          <span style="color:#c83e32;font-weight:700;">${d.score}分</span>
+        </div>
+        <div style="color:#555b66;font-size:11px;margin-top:2px;">${escapeHtml(d.ganzhi)}｜疊${escapeHtml(d.palaceName)}・忌入${escapeHtml(d.jiPalace)}${d.hasDoubleJi ? '⚡疊忌' : ''}</div>
+      </button>
+    `).join('');
+
+    const hoursStripHtml = report.dayHours.map(h => `
+      <button type="button" class="tr-hour-cell${h.idx === state.overlay.liushiIdx ? ' active' : ''}" data-tr-hour="${h.idx}">
+        <div style="font-weight:700;color:#1f2329;">${escapeHtml(h.name)}</div>
+        <div style="font-size:9.5px;color:#7a818f;">${escapeHtml(h.range)}</div>
+        <div style="font-weight:700;color:${h.color};margin-top:2px;">${h.icon} ${h.score}</div>
+        <div style="font-size:9.5px;color:#555b66;">${escapeHtml(h.palaceName)}</div>
+      </button>
+    `).join('');
+
+    const focus = state.transitFocusLayer || 'all';
+    const layerCardsHtml = [
+      (focus === 'all' || focus === 'month') ? renderTransitLayerCard(report.monthAnalysis) : '',
+      (focus === 'all' || focus === 'day') ? renderTransitLayerCard(report.dayAnalysis) : '',
+      (focus === 'all' || focus === 'hour') ? renderTransitLayerCard(report.hourAnalysis) : ''
+    ].join('');
+
+    wrap.innerHTML = `
+      <div class="card">
+        <div class="sec-title">
+          <span>🧭 流月・流日・流時細部運勢分析</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="btnTrNow" style="padding:4px 9px;font-size:11.5px;">📍 跳至今日今時</button>
+            <button type="button" class="btn-secondary" id="btnTrCopy" style="padding:4px 9px;font-size:11.5px;">📋 複製報告</button>
+          </div>
+        </div>
+
+        <div class="tr-ctrl-grid">
+          <div>
+            <label class="form-label" for="trSolarPicker">西曆快選日期</label>
+            <input type="date" id="trSolarPicker" class="text-inp" value="${dateVal}" min="1900-01-01" max="2100-12-31" style="padding:6px 8px;font-size:12.5px;" />
+          </div>
+          <div>
+            <label class="form-label" for="trYearSel">流年</label>
+            <select id="trYearSel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${yearOpts.join('')}</select>
+          </div>
+          <div>
+            <label class="form-label" for="trMonthSel">流月（農曆）</label>
+            <select id="trMonthSel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${monthOpts}</select>
+          </div>
+          <div>
+            <label class="form-label" for="trDaySel">流日</label>
+            <select id="trDaySel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${dayOpts}</select>
+          </div>
+          <div>
+            <label class="form-label" for="trHourSel">流時</label>
+            <select id="trHourSel" class="sel-inp" style="padding:6px 7px;font-size:12.5px;">${hourOpts}</select>
+          </div>
+        </div>
+
+        <div class="tr-summary-hero" style="margin-top:10px;">
+          <div style="flex:1;min-width:190px;">
+            <div style="font-size:13.5px;font-weight:700;color:#1f2329;">${escapeHtml(recName || '目前命盤')}・${escapeHtml(ast.school.name)}</div>
+            <div style="font-size:12px;color:#555b66;margin-top:4px;line-height:1.6;">
+              <div><strong>流月：</strong>${escapeHtml(report.monthAnalysis.titleLabel)} → 疊本命${escapeHtml(report.monthAnalysis.mingPalaceName)}（${report.monthAnalysis.score}分）</div>
+              <div><strong>流日：</strong>${escapeHtml(report.dayAnalysis.titleLabel)} → 疊本命${escapeHtml(report.dayAnalysis.mingPalaceName)}（${report.dayAnalysis.score}分）</div>
+              <div><strong>流時：</strong>${escapeHtml(report.hourAnalysis.titleLabel)} → 疊本命${escapeHtml(report.hourAnalysis.mingPalaceName)}（${report.hourAnalysis.score}分）</div>
+            </div>
+          </div>
+          <div class="tr-score-ring">
+            <div class="tr-score-num" style="color:${report.overallMeta.color};">${report.overallScore}</div>
+            <div class="tr-score-lbl" style="color:${report.overallMeta.color};">${report.overallMeta.icon} ${report.overallMeta.level}</div>
+            <div style="font-size:10px;color:#7a818f;">綜合節奏</div>
+          </div>
+        </div>
+
+        <div class="tr-layer-tabs">
+          <button type="button" class="tr-layer-btn${focus === 'all' ? ' active' : ''}" data-tr-focus="all">三層全覽</button>
+          <button type="button" class="tr-layer-btn${focus === 'month' ? ' active' : ''}" data-tr-focus="month">只看流月</button>
+          <button type="button" class="tr-layer-btn${focus === 'day' ? ' active' : ''}" data-tr-focus="day">只看流日</button>
+          <button type="button" class="tr-layer-btn${focus === 'hour' ? ' active' : ''}" data-tr-focus="hour">只看流時</button>
+        </div>
+      </div>
+
+      ${layerCardsHtml}
+
+      <div class="card">
+        <div class="sec-title">
+          <span>📅 本月重點日雷達（點擊日期立即切換詳情）</span>
+          <span style="font-size:11px;color:#7a818f;">農曆${escapeHtml(report.overlay.liuyueInfo?.monthName || '')} 共 ${report.monthHighlights.allDays.length} 日</span>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:#1b8a4e;margin-bottom:4px;">🌟 順風把握日（適合推進重要會議、提案、簽約）</div>
+        <div class="tr-radar-grid">${favHtml}</div>
+        <div style="font-size:12px;font-weight:700;color:#c83e32;margin:10px 0 4px;">⚠️ 高張力留意日（宜多核對細節、預留緩衝與管理情緒）</div>
+        <div class="tr-radar-grid">${cautHtml}</div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">
+          <span>🕒 當日十二時辰節奏表（早子 → 亥時 → 晚子，點擊切換）</span>
+          <span style="font-size:11px;color:#7a818f;">${escapeHtml(report.dayAnalysis.titleLabel)}</span>
+        </div>
+        <div class="tr-hour-strip">${hoursStripHtml}</div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">
+          <span>✨ AI 深度流運解析（選填 Gemini API）</span>
+          <button type="button" class="btn-primary" id="btnTrAiGen" style="width:auto;margin:0;padding:6px 13px;font-size:12px;">✨ 生成 AI 流運建議</button>
+        </div>
+        <div id="trAiLoading" style="display:none;padding:16px 8px;text-align:center;color:#1a6fd4;font-size:12.5px;">
+          <span class="spinner"></span> 正在依實際流月／流日／流時疊盤數據深度撰寫行動建議...
+        </div>
+        <div id="trAiOutput" class="ai-content">${state.transitAiText ? renderMarkdown(state.transitAiText) : '<div style="font-size:12px;color:#7a818f;">上方已由內建離線引擎完成精確四化與事件分析；若您已設定 Gemini API Key（於「解盤 → 金鑰」），可點擊右上方按鈕生成更細膩的個人化行程建議。</div>'}</div>
+      </div>
+    `;
+
+    // 綁定流運分頁互動
+    $('btnTrNow')?.addEventListener('click', () => {
+      locateNow(false);
+      state.transitAiText = '';
+      renderChartTab();
+      renderTransitTab();
+      showToast('已對齊今日今時');
+    });
+    $('btnTrCopy')?.addEventListener('click', () => {
+      copyToClipboard(Transit.formatTransitText(ast, report, recName), '已複製流月・流日・流時分析報告');
+    });
+    $('trSolarPicker')?.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return;
+      const [sy, sm, sd] = val.split('-').map(Number);
+      const lu = Lunar.solarToLunar(sy, sm, sd);
+      if (!lu) return;
+      state.overlay.liunianYear = lu.year;
+      state.overlay.liuyueMonth = lu.month;
+      state.overlay.liuriDay = lu.day;
+      const age = Math.max(1, lu.year - ast.resolved.lunar.year + 1);
+      const dxIdx = ast.daxianList.findIndex(d => age >= d.startAge && age <= d.endAge);
+      if (dxIdx >= 0) state.overlay.daxianIndex = dxIdx;
+      state.transitAiText = '';
+      renderChartTab();
+      renderTransitTab();
+    });
+    $('trYearSel')?.addEventListener('change', (e) => {
+      state.overlay.liunianYear = parseInt(e.target.value, 10);
+      const age = Math.max(1, state.overlay.liunianYear - ast.resolved.lunar.year + 1);
+      const dxIdx = ast.daxianList.findIndex(d => age >= d.startAge && age <= d.endAge);
+      if (dxIdx >= 0) state.overlay.daxianIndex = dxIdx;
+      state.transitAiText = '';
+      renderChartTab();
+      renderTransitTab();
+    });
+    $('trMonthSel')?.addEventListener('change', (e) => {
+      state.overlay.liuyueMonth = parseInt(e.target.value, 10);
+      state.overlay.liuriDay = 1;
+      state.transitAiText = '';
+      renderChartTab();
+      renderTransitTab();
+    });
+    $('trDaySel')?.addEventListener('change', (e) => {
+      state.overlay.liuriDay = parseInt(e.target.value, 10);
+      state.transitAiText = '';
+      renderChartTab();
+      renderTransitTab();
+    });
+    $('trHourSel')?.addEventListener('change', (e) => {
+      state.overlay.liushiIdx = parseInt(e.target.value, 10);
+      state.transitAiText = '';
+      renderChartTab();
+      renderTransitTab();
+    });
+    wrap.querySelectorAll('[data-tr-focus]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.transitFocusLayer = btn.dataset.trFocus;
+        renderTransitTab();
+      });
+    });
+    wrap.querySelectorAll('[data-tr-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.overlay.liuriDay = parseInt(btn.dataset.trDay, 10);
+        state.transitAiText = '';
+        renderChartTab();
+        renderTransitTab();
+      });
+    });
+    wrap.querySelectorAll('[data-tr-hour]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.overlay.liushiIdx = parseInt(btn.dataset.trHour, 10);
+        state.transitAiText = '';
+        renderChartTab();
+        renderTransitTab();
+      });
+    });
+    $('btnTrAiGen')?.addEventListener('click', () => generateGeminiTransitReading(ast, report, recName));
+  }
+
+  async function generateGeminiTransitReading(ast, report, recName) {
+    let apiKey = '';
+    try { apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); } catch (_) {}
+    if (!apiKey) {
+      showToast('請先至「解盤 → ⚙️ 金鑰」設定 Gemini API Key，上方已提供完整離線分析');
+      return;
+    }
+    const loadingEl = $('trAiLoading');
+    const outEl = $('trAiOutput');
+    const btnEl = $('btnTrAiGen');
+    if (loadingEl) loadingEl.style.display = 'block';
+    if (btnEl) btnEl.disabled = true;
+    try {
+      const payload = Transit.buildGeminiTransitPayload(ast, report, recName);
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if (!text) throw new Error('模型未回傳內容');
+      state.transitAiText = text;
+      if (outEl) outEl.innerHTML = renderMarkdown(text);
+      showToast('AI 深度流運解析完成');
+    } catch (err) {
+      showToast(`AI 生成失敗：${err.message || err}`);
+    } finally {
+      if (loadingEl) loadingEl.style.display = 'none';
+      if (btnEl) btnEl.disabled = false;
+    }
+  }
+
   function renderAllTabs() {
     renderChartTab();
+    renderTransitTab();
     renderSynastryTab();
     renderAiTab();
     renderNotesTab();
